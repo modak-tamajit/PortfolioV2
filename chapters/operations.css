@@ -1,0 +1,93 @@
+#devops{--accent:#ffaf79;--ops-ink:#c8d1df;position:relative;background:radial-gradient(ellipse 60% 54% at 25% 45%,#17233b 0%,transparent 82%),linear-gradient(180deg,#080b11,#0c111c 75%,#09101b);padding:clamp(65px,6.4vw,124px) var(--pad);scroll-margin-top:var(--top);overflow:clip}
+#devops p:not(.eyebrow,.ops-kicker),.ops-record dd{font-size:clamp(16px,1.2vw,20px);line-height:1.57;color:var(--ops-ink);text-wrap:pretty;letter-spacing:-.013em}
+.ops-head,.ops-layout,.ops-evidence,.ops-options,.ops-actions,.ops-stations,.ops-meta,.ops-report>div{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.ops-head{align-items:flex-end}
+.ops-head h2{font-size:clamp(50px,5.7vw,115px);text-wrap:balance}
+.ops-head>p{max-width:35%;padding:0 0 .2em}
+.ops-options{justify-content:flex-start;margin:clamp(24px,3vw,60px) 0 10px;border-block:1px solid #aab8d638;gap:5vw}
+.ops-options button{white-space:nowrap;font:490 clamp(16px,1.4vw,24px)/1.4 DM;min-height:60px;letter-spacing:-.025em;color:#bbc2cf;position:relative}
+.ops-options span,.ops-meta,.ops-kicker,.ops-stations,.ops-report span{font:400 clamp(11px,.86vw,15px)/1.5 Plex,monospace;letter-spacing:.07em;text-transform:uppercase}
+.ops-options span{margin-right:.55em}
+.ops-options button[aria-pressed=true],.ops-options button:hover,.ops-report b,.ops-kicker,.ops-learning a{color:var(--accent)}
+.ops-options button:after{content:"";position:absolute;bottom:-1px;left:0;width:100%;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.ops-options button[aria-pressed=true]:after{transform:scaleX(1)}
+.ops-layout{padding:32px 0;gap:7%;display:grid;grid-template-columns:51% 42%}
+.ops-diagram{position:relative;isolation:isolate;color:#ffac71;--lit:#ffae72;background:radial-gradient(ellipse at 50% 58%,#2e416842,transparent 67%)}
+.ops-diagram.fault{--lit:#ff8383}
+.ops-meta,.ops-stations{color:#bdcbea;font-size:clamp(11px,.87vw,16px)}
+.ops-meta{position:absolute;inset:0 0 auto}
+.ops-meta span:last-child:before{content:"";display:inline-block;background:var(--lit);width:6px;height:6px;border-radius:50%;margin:0 8px 2px;box-shadow:0 0 12px var(--lit)}
+.ops-stations{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:0;padding:6px 0}
+.ops-diagram[data-lit="0"] .ops-stations span:first-child,.ops-diagram[data-lit="1"] .ops-stations span:nth-child(2),.ops-diagram[data-lit="2"] .ops-stations span:last-child{color:var(--lit)}
+.ops-board{width:100%;height:auto;stroke-width:1.4;overflow:visible}
+.ops-wire{color:var(--lit);stroke:currentColor}
+.ops-station{color:#849cc5;stroke:currentColor;transition:color .35s,translate .4s}
+.ops-station.lit{color:var(--lit);translate:0 -5px;filter:drop-shadow(0 6px 10px #ffc0902b)}
+.ops-node{stroke:none;fill:currentColor;font:500 18px DM}
+.ops-detail h3{font:450 clamp(32px,3.2vw,65px)/1.08 DM;letter-spacing:-.055em;margin-bottom:.38em;text-wrap:balance}
+.ops-report{border-left:2px solid var(--accent);padding-left:clamp(15px,1.8vw,32px);margin:1.65em 0}
+.ops-report>div{gap:6px;flex-wrap:wrap;margin-bottom:9px;color:#dce3f4}
+.ops-report b{font:500 clamp(20px,1.8vw,32px)/1.1 Space;letter-spacing:-.04em}
+.ops-report p{min-height:4.72em}
+.ops-corrupt,.ops-delay,.ops-output{display:flex;align-items:center;gap:.65em;cursor:pointer;margin:-12px 0 16px;min-height:40px;color:#fcd8bf}
+.ops-delay output{font-family:Plex;min-width:4em}
+.ops-delay input{flex:1;min-width:60px;max-width:54%;margin:0;height:36px;accent-color:var(--accent)}
+.ops-corrupt input,.ops-output input{width:19px;height:19px;margin:0;accent-color:var(--accent)}
+.ops-actions{justify-content:flex-start;gap:20px}
+.ops-actions .primary{min-height:48px;font-size:16px;gap:16px}
+.ops-actions .primary:after{content:"→";font-size:1.2em}
+#ops-reset{min-height:44px}
+#ops-reset:hover{color:var(--accent)}
+.ops-evidence{border-top:1px solid #aab8d638;padding:27px 0 12px}
+.ops-evidence>div{max-width:67ch}
+.ops-evidence .case-related{flex-shrink:0}
+.ops-kicker{margin-bottom:5px}
+.ops-record{border-bottom:1px solid #aab8d638;padding-bottom:12px}
+.ops-record summary{cursor:pointer;color:#cee0ff;line-height:44px;font-size:16px}
+.ops-record summary:hover{color:var(--accent)}
+.ops-record dl{display:grid;grid-template-columns:170px 1fr;gap:12px 22px;max-width:910px}
+.ops-record dt{font:400 13px/1.6 Plex;color:var(--accent)}
+.ops-record dd{margin:0;overflow-wrap:anywhere}
+.ops-learning{margin-top:24px}
+.ops-learning a{display:inline-block;text-decoration:underline;text-underline-offset:5px}
+@media(max-width:900px){
+ .ops-head,.ops-evidence{align-items:start;flex-direction:column;gap:14px}
+ .ops-head>p{max-width:56ch}
+ .ops-layout{grid-template-columns:1fr;gap:26px;padding:19px 0 28px}
+ .ops-diagram{max-width:520px;margin:0 auto;width:100%}
+ .ops-evidence .case-related{margin:0}
+ .ops-report p{min-height:0}
+}
+@media(max-width:560px){
+ .ops-options{gap:0;justify-content:space-between}
+ .ops-options button{font-size:clamp(13px,3.8vw,17px);min-height:52px}
+ .ops-options button span{display:none}
+ .ops-meta,.ops-stations{font-size:10px}
+ .ops-node{font-size:23px}
+ .ops-record dl{grid-template-columns:auto;gap:5px}
+ .ops-record dd{margin-bottom:12px}
+ .ops-head h2{font-size:clamp(45px,12vw,62px)}
+ .ops-actions .primary{font-size:14px;gap:9px;padding-inline:18px}
+ .ops-detail h3{font-size:30px}
+ .ops-report span{letter-spacing:0}
+}
+@media(min-width:901px) and (max-height:820px){
+ #devops{padding-top:46px}
+ .ops-options{margin:22px 0 0}
+ .ops-layout{padding:22px 0 28px}
+ .ops-options button{min-height:54px}
+ .ops-report{margin:19px 0}
+ .ops-detail h3{font-size:clamp(30px,3vw,45px)}
+ .ops-report p{min-height:4.6em}
+ .ops-corrupt{margin:-10px 0 10px}
+}
+@media(max-width:560px){
+ #devops{padding-top:44px}
+ .ops-layout{gap:20px}
+ .ops-report{margin:1.12em 0}
+ .ops-detail h3{font-size:clamp(26px,7.1vw,31px)}
+ .ops-options{margin-top:16px}
+ .ops-options button{min-height:48px}
+}
+.ops-detail h3{overflow-wrap:anywhere}
+.ops-record summary:focus-visible{outline:2px solid var(--accent)}

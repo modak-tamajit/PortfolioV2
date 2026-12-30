@@ -1,0 +1,19 @@
+{
+  "name": "tamajit-portfolio",
+  "private": true,
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test site.test.mjs phase4.test.mjs case-walkthroughs.test.mjs community/community.test.mjs lab/lab.test.mjs",
+    "start": "node build.mjs && node preview.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.3.1",
+    "@fontsource-variable/newsreader": "^5.3.1",
+    "@fontsource-variable/space-grotesk": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
+    "three": "0.180.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.11"
+  }
+}

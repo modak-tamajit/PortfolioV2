@@ -1,0 +1,42 @@
+<section id="lab" aria-labelledby="lab-title">
+  <div class="lab-heading">
+    <div>
+      <p class="eyebrow"><span class="spark" aria-hidden="true"></span>Four experiments</p>
+      <h2 id="lab-title">Engineering <em>lab.</em></h2>
+    </div>
+    <p>Try a command, break a release or follow a request through the code. Everything runs in this tab.</p>
+  </div>
+  <nav class="lab-switcher" aria-label="Choose a Lab experiment">
+    <a href="#lab-terminal" aria-controls="lab-stage" aria-current="location"><span>01</span>Terminal</a>
+    <a href="#lab-deploy" aria-controls="lab-stage"><span>02</span>Deployment</a>
+    <a href="#lab-architecture" aria-controls="lab-stage"><span>03</span>Architecture</a>
+    <a href="#lab-contribution" aria-controls="lab-stage"><span>04</span>First contribution</a>
+  </nav>
+  <div class="lab-bench">
+    <p hidden role="status" class="lab-warning">This experiment couldn’t open. Select it again to retry, or use the reading links below.</p>
+    <div id="lab-text">
+      <p id="lab-terminal"><a href="#work">Terminal</a> · Browse my projects, background, skills and contact details through seven portfolio commands.</p>
+      <p id="lab-deploy"><a href="#devops">Deployment simulation</a> · A failed test stops a build before release. A health check can reveal a failed release and trigger a rollback.</p>
+      <p id="lab-architecture"><a href="#nexux">Architecture</a> · A client asks to start a round. Express commits a record in SQLite before replying. A client that misses the reply can recover the saved time.</p>
+      <p id="lab-contribution"><a href="https://github.com/HamidKhan1001/campus-expert-tracker/pull/10">First contribution</a> · I tested the campus expert tracker on Windows and proposed a PowerShell setup guide after a missing PATH entry stopped the command from running.</p>
+    </div>
+    <div id="lab-live" hidden>
+      <div class="lab-toolbar">
+        <h3 id="lab-label"></h3>
+        <button type="button" class="lab-reset"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8.5 8.5 0 1 1 1 7M3 4v7h7"/></svg>Reset</button>
+      </div>
+      <div id="lab-stage" role="region" aria-labelledby="lab-label"></div>
+      <div class="lab-footer">
+        <details>
+          <summary>Transcript <span></span></summary>
+          <ol tabindex="0" aria-label="Experiment history"></ol>
+        </details>
+        <a class="lab-case" href="#forgeos">ForgeOS case study</a>
+      </div>
+    </div>
+  </div>
+  <template data-lab="terminal"><script src="lab/terminal.js"></script></template>
+  <template data-lab="deploy"><script src="lab/deploy.js"></script></template>
+  <template data-lab="architecture"><script src="lab/architecture.js"></script></template>
+  <template data-lab="contribution"><script src="lab/contribution.js"></script></template>
+</section>

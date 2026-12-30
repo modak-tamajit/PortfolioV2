@@ -1,0 +1,95 @@
+/* Two views share the desktop. Keep the period typography inside the glass. */
+#wallpaper,.xp-paper,.xp-lake,.xp-ui,.xp-zoom{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.xp-lake{image-rendering:pixelated}
+[data-wallpaper=xp] :is(#lake,.xp-lake),[data-wallpaper=lake] :is(#wallpaper,.xp-paper),[data-engine=webgl] #wallpaper{visibility:hidden}
+.xp-ui,#xp{font-family:Tahoma,"Segoe UI",Arial,sans-serif;letter-spacing:0}
+.xp-ui{container-type:inline-size;color:#fff;--task:6.3cqw;--glyph:8.1cqw}
+.xp-zoom{cursor:zoom-in}
+.xp-zoom:focus-visible{outline-offset:-6px}
+.xp-system,.xp-games{position:absolute;top:1.2%;bottom:calc(var(--task) + .6%);width:21%;display:grid;grid-template-rows:repeat(4,1fr)}
+.xp-system{left:.6%}
+.xp-games{right:.6%}
+.xp-icon{display:flex;align-items:center;justify-content:center;flex-direction:column;white-space:nowrap;padding:0;gap:.49cqw;line-height:1.05;font-size:3.08cqw;font-weight:500;color:#fff;text-shadow:1px 1px 1px #001021,0 0 3px #002240,0 0 5px #102846;outline-offset:-2px;transition:none}
+.xp-icon:hover,.xp-icon:focus-visible{background:#144bbaa1;outline:1px dotted #fff;outline-offset:-2px}
+.xp-icon svg,.xp-badge,.xp-symbol svg{display:block;position:relative;width:var(--glyph);height:var(--glyph);stroke:none;filter:drop-shadow(1px 2px 1px #0c26487d)}
+.xp-badge img{display:block;width:100%;height:100%;object-fit:contain}
+.xp-badge:after{content:"";position:absolute;left:-4%;bottom:-3%;height:39%;width:39%;background:center/100% 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='1' fill='%23fff' stroke='%23636a87'/%3E%3Cpath fill='%23003bab' d='M3 13V3h10L9 7l5 5-2 2-5-5z'/%3E%3C/svg%3E")}
+[data-xp=igi] .xp-badge,.xp-symbol[data-game=igi] .xp-badge{border:1px solid #131708;background:radial-gradient(circle at center,#4d5833,#101b0e 67%,#000);border-radius:8%;box-shadow:inset 0 0 0 1px #a0ae79}
+[data-xp=igi] img,.xp-symbol[data-game=igi] img{filter:drop-shadow(0 1px #020402)}
+.xp-badge:before{position:absolute;inset:10%;border:1px solid #acbe7d88;border-radius:50%}
+[data-xp=igi] .xp-badge:before,.xp-symbol[data-game=igi] .xp-badge:before{content:""}
+[data-xp=luxor] img{border-radius:22%}
+.xp-taskbar{position:absolute;left:0;right:0;bottom:0;height:var(--task);background:linear-gradient(#1363e3,#4393ff 7%,#2562e8 22%,#215bda 51%,#235ce1 84%,#1341ae);display:flex;align-items:center;font:400 2.66cqw Tahoma,Arial,sans-serif;white-space:nowrap}
+.xp-start{display:flex;align-items:center;justify-content:center;padding-right:1.35cqw;gap:.65cqw;width:21.3%;height:100%;font:bold italic 4.4cqw/1 Arial,Tahoma,sans-serif;text-shadow:1px 1px 2px #143716;letter-spacing:-.055em;background:linear-gradient(#398c33,#87c47a 9%,#51a346 28%,#408f37 75%,#206419);box-shadow:inset -3px 0 5px #07560dbb,1px 0 3px #054587;border-radius:0 2.5cqw 2.5cqw 0}
+.xp-start svg{width:5.2cqw;height:5.2cqw;filter:drop-shadow(1px 1px 1px #123622);stroke:none}
+.xp-start:hover{filter:brightness(1.14)}
+.xp-start[aria-expanded=true]{filter:brightness(.8)}
+.xp-taskbar button:focus-visible{outline:1px dotted white;outline-offset:-2px}
+.xp-show{display:grid;place-items:center;width:8.5%;height:100%;margin-left:.7cqw}
+.xp-show span{width:4.5cqw;height:3.7cqw;background:linear-gradient(139deg,#c7eaff,#1971fa 52%,#75ab32 53%,#325f08);box-shadow:0 0 0 .25cqw #e4f1ff,1px 2px 2px #122360}
+.xp-show:hover{background:#fff2}
+.xp-tray{margin-left:auto;display:flex;align-items:center;justify-content:center;gap:1.35cqw;height:100%;padding:0 2.4cqw;background:linear-gradient(#0e8be0,#20c0fa 11%,#139bec 25%,#138ee6 85%,#0c65b5);box-shadow:inset 1px 0 #27cdfa,-1px 0 #123181}
+.xp-tray svg{width:3.58cqw;height:3.58cqw}
+.xp-clock{font-size:2.68cqw;text-shadow:0 1px #134e92}
+@media(max-width:540px){
+  .crt .xp-icon{font-weight:600;font-size:3.32cqw}
+  .crt .xp-ui{--glyph:8.8cqw}
+}
+
+/* A second, larger desktop makes the shortcuts accessible without precision tapping. */
+#xp{width:min(920px,96vw,124svh);height:fit-content;max-height:96svh;inset:0;margin:auto;overflow:auto;overscroll-behavior:contain;border:3px solid #1459db;border-top-color:#61a0ff;border-radius:10px 10px 4px 4px;background:#1255bd;font-size:14px;color:white;animation:none;box-shadow:0 20px 100px #000a}
+#xp::backdrop{background:#020717cc}
+#xp :is(button,a):focus-visible{outline:2px dotted currentColor;outline-offset:-3px}
+#xp .xp-bar{display:flex;align-items:center;justify-content:space-between;padding:4px 5px 4px 9px;font-size:14px;min-height:32px;background:linear-gradient(#469aff,#0350e3 17%,#0662ee 69%,#0645bc);text-shadow:1px 1px 2px #12356c;color:white}
+.xp-bar span{font-weight:400}
+.xp-close,.xp-return{display:grid;place-items:center;border:1px solid white;color:white;background:linear-gradient(135deg,#ffa693,#ef5335 47%,#b91c06);border-radius:4px;width:26px;height:25px;font:700 21px/1 Arial;text-shadow:0 1px 2px #8e2616}
+.xp-close:hover,.xp-return:hover{filter:brightness(1.18)}
+.xp-large{isolation:isolate;position:relative;width:100%;height:clamp(375px,min(66vw,81svh),648px);background:#3178ce;--task:36px}
+.xp-large .xp-ui{--glyph:clamp(32px,5cqw,43px);--task:36px}
+.xp-large .xp-zoom{cursor:default}
+.xp-large .xp-icon{font-size:clamp(12px,1.7cqw,15px)}
+.xp-large .xp-icon svg,.xp-large .xp-icon .xp-badge{width:var(--glyph);height:var(--glyph)}
+.xp-large :is(.xp-games,.xp-system){width:clamp(80px,16%,115px)}
+.xp-large .xp-start{font-size:22px;width:108px;border-radius:0 14px 14px 0;gap:4px}
+.xp-large .xp-start svg{width:25px;height:25px}
+.xp-large .xp-show{width:40px}
+.xp-large .xp-show span{width:21px;height:17px}
+.xp-large .xp-tray svg{width:18px;height:18px}
+.xp-large .xp-clock{font-size:13px}
+.xp-menu,.xp-window{position:absolute;z-index:1;box-shadow:3px 6px 18px #02113188;border:2px solid #0756df;border-radius:6px 6px 3px 3px;overflow:hidden}
+.xp-menu{bottom:var(--task);left:0;width:min(98%,398px);background:white}
+.xp-menu-body{display:grid;grid-template-columns:48% 52%;color:#111}
+.xp-pins,.xp-menu-body nav{display:flex;flex-direction:column;padding:6px 3px}
+.xp-pins .xp-icon{font-weight:bold;flex-direction:row;justify-content:flex-start;color:inherit;font-size:13px;gap:9px;text-shadow:none;padding:5px 8px;min-height:48px;--glyph:32px}
+.xp-menu-body nav{background:#d2e5ff;color:#0d3678;border-left:1px solid #98b6db}
+.xp-menu-body nav>*{display:flex;align-items:center;min-height:40px;padding:5px 9px;font-weight:bold;text-align:left;font-size:13px}
+.xp-menu-body :is(a,button):is(:hover,:focus-visible){color:white;background:#316ac5}
+.xp-menu .xp-bar button{min-height:32px;margin-left:auto;padding:0 6px;font-size:13px}
+.xp-menu .xp-bar button:before{content:"⏻";margin-right:6px;padding:3px;background:#cf390d;border:1px solid white;border-radius:3px}
+.xp-window{left:50%;top:46%;transform:translate(-50%,-50%);width:min(96%,392px);background:#ece9d8;color:#111}
+.xp-content{padding:17px;line-height:1.45}
+.xp-summary{display:flex;gap:14px;align-items:center;padding-bottom:14px;border-bottom:1px solid #b6b4aa;box-shadow:0 1px 0 #fff}
+.xp-symbol{--glyph:44px;flex-shrink:0}
+.xp-symbol .xp-badge:after{display:none}
+.xp-content h3{font:700 18px/1.2 Tahoma,Arial,sans-serif}
+.xp-content small{font-size:13px;color:#4c4a41}
+.xp-note{margin:14px 0 19px;font-size:14px}
+.xp-actions{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.xp-actions a{color:#00399c;text-decoration:underline;font-size:13px}
+.xp-actions button{min-height:32px;min-width:75px;border:1px solid #003c74;border-radius:3px;background:linear-gradient(white,#f5f4ee 50%,#dedacf);box-shadow:inset 0 0 0 2px #a5d3fd}
+.xp-actions button:hover{box-shadow:inset 0 0 0 2px #f9c34d}
+@media(max-width:540px){
+
+  .xp-large .xp-icon{white-space:normal;line-height:1.12}
+  .xp-large .xp-system,.xp-large .xp-games{width:24%}
+  .xp-large .xp-paper{object-fit:cover}
+  .xp-large{height:clamp(339px,97vw,485px)}
+  .xp-large .xp-system .xp-icon,.xp-large .xp-games .xp-icon{font-size:12px}
+  .xp-large .xp-icon{--glyph:30px}
+  .xp-large .xp-menu{max-height:calc(100% - var(--task));overflow-y:auto}
+  .xp-large .xp-menu-body nav>*{min-height:38px}
+  .xp-large .xp-pins .xp-icon{min-height:44px}
+  .xp-large .xp-icon:first-child{overflow-wrap:anywhere}
+  .xp-content{padding:13px}
+  .xp-window .xp-bar button,.xp-close{width:35px;height:32px}
+}
