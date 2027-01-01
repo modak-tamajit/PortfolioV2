@@ -44,7 +44,11 @@ export function stageSite(out,base='',origin=''){
   if(origin && !/^https:\/\/[a-zA-Z0-9.-]+$/.test(origin))throw new Error('SITE_ORIGIN should be an HTTPS origin without a path');
   for(const name of names){
     let body=name==='.nojekyll'?'':readFileSync(join(here,name));
-    if(name==='404.html')body=body.toString().replaceAll('assets/monogram.svg','assets/'+settings.images.favicon).replace(/(href|src)="\//g,'$1="'+root);
+    // A missing URL can be arbitrarily deep. Anchor both markup and inline fonts at the site root.
+    if(name==='404.html')body=body.toString()
+      .replaceAll('assets/monogram.svg','assets/'+settings.images.favicon)
+      .replace(/(href|src)="\/(?!\/)/g,'$1="'+root)
+      .replace(/(url\(\s*["']?)\/(?=assets\/)/g,'$1'+root);
     if(name==='index.html' && origin){
       body=body.toString().replace('content="assets/'+settings.images.social+'"','content="'+origin+root+'assets/'+settings.images.social+'"')
         .replace('</head>','<link rel="canonical" href="'+origin+root+'">\n</head>');
