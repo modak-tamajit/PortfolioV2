@@ -1,0 +1,142 @@
+/* Cream desktop controls, hand-printed deck, embroidered emerald cloth. */
+.kd-root {
+  min-height:100%; width:100%; display:flex; flex-direction:column;
+  color:#172332; background:#ece9d8; text-align:left; font:13px/1.34 Tahoma,Arial,sans-serif;
+  letter-spacing:0; text-shadow:none; container-type:inline-size;
+}
+.kd-root button {font:inherit; transition:none; text-shadow:none; touch-action:manipulation}
+.kd-root :is(.kd-tools,.kd-ask) {
+  display:flex;align-items:center;gap:2px;flex-wrap:wrap;padding:3px 7px;
+  border-bottom:1px solid #989888; box-shadow:inset 0 1px #fff;
+}
+.kd-root :is(.kd-tools,.kd-ask) button {
+  min-height:34px; padding:0 clamp(7px,1.6cqw,15px); border:1px solid transparent;
+  color:#101920; border-radius:3px; background:none; font-size:13px;
+}
+.kd-root :is(.kd-tools,.kd-ask) button:hover:enabled,.kd-tools button[aria-expanded=true],.kd-ask button {
+  border-color:#7897b4; background:linear-gradient(#fff,#eae6dc); box-shadow:inset 0 0 0 1px white;
+}
+.kd-root :is(.kd-tools,.kd-ask) button:active:enabled {
+  box-shadow:inset 1px 1px 3px #7651; background:#b7d5f6;
+}
+.kd-root .kd-ask {justify-content:center; background:#fff5c9; gap:7px}
+.kd-root .kd-ask button {border-color:#93999d; background:linear-gradient(#fff,#edece6)}
+.kd-moves {margin-left:auto;padding:3px 8px;color:#3c3d40;border-left:1px solid #cac6b4;white-space:nowrap;font-variant-numeric:tabular-nums}
+.kd-help {padding:10px 13px;font-size:13px;line-height:1.5;background:#ffffe6;border-bottom:1px solid #908e7c;user-select:text}
+.kd-note {padding:6px 12px;font-size:12px;color:#fffeed;background:#0c4738;border-bottom:1px solid #fcfcdb40;line-height:1.35}
+.kd-note.kd-won {background:#fff9c7;color:#463819;font-weight:700}
+.kd-field {
+  flex:1; padding:clamp(10px,2.3cqw,18px) clamp(6px,2.5cqw,30px); user-select:none;
+  box-shadow:inset 0 1px 8px #002c2388; color:#fffceb;
+  background:
+    repeating-linear-gradient(120deg,#0000 0 2px,#12503730 2px 3px),
+    repeating-linear-gradient(60deg,#0000 0 2px,#e0fffd09 2px 3px),
+    radial-gradient(ellipse at 52% 35%,#197b52,#06523f);
+}
+.kd-board {width:min(100%,700px);margin-inline:auto;container-type:inline-size}
+.kd-row {
+  --height:clamp(49px,16.5cqw,116px); --round:clamp(3px,.9cqw,6px);
+  --step:clamp(19px,4.2cqw,28px); --back-step:clamp(6px,1.8cqw,12px);
+  display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:clamp(3px,1.48cqw,12px);
+  align-items:start;
+}
+.kd-layout {margin-top:clamp(12px,2.8cqw,20px)}
+.kd-stack {display:flex; flex-direction:column; width:100%}
+.kd-root .kd-card {
+  position:relative; display:grid; place-items:center; width:100%; height:var(--height); flex:none;
+  margin:0; border:1px solid #08291e; border-radius:var(--round); padding:0;
+  box-shadow:0 1px 2px #00291ebf; font-family:Georgia,"Times New Roman",serif; line-height:1;
+}
+.kd-stack .kd-face:not(:last-child) {margin-bottom:calc(var(--step) - var(--height))}
+.kd-stack .kd-back {margin-bottom:calc(var(--back-step) - var(--height))}
+.kd-root .kd-face {background:linear-gradient(115deg,#fff,#fffdf6 52%,#efece1);color:#1a2133; cursor:grab}
+.kd-root .kd-face:active {cursor:grabbing}
+.kd-root .kd-face.kd-red {color:#b21d38}
+.kd-root .kd-slot {
+  background:#02261f34; border:1px solid #e4fff078; color:#eeffe9b0;
+  box-shadow:inset 0 1px 4px #00362ebf; font-size:clamp(20px,6cqw,42px); font-weight:bold;
+}
+.kd-root .kd-slot:disabled {opacity:.55}
+.kd-root .kd-back {
+  box-shadow:inset 0 0 0 clamp(2px,.5cqw,4px) #fcf8e8,0 1px 3px #001d15c7;
+  background:
+    repeating-linear-gradient(45deg, transparent 0 4px,#a9d9f59c 4px 5px),
+    repeating-linear-gradient(-45deg,transparent 0 4px,#a9d9f59c 4px 5px),#184f9f;
+}
+.kd-back::before {
+  content:"TM" / ""; display:grid; place-items:center; width:52%; aspect-ratio:1;
+  border-radius:50%; outline:1px solid #d3e8ff; border:2px solid #2054ae;
+  background:#143f85; color:#f7eabe; font:bold italic clamp(10px,2.7cqw,19px)/1 Georgia,serif; letter-spacing:-.09em;
+}
+.kd-count {
+  position:absolute; bottom:5%; right:5%; min-width:1.7em; padding:.2em;
+  border-radius:3px; background:#fffcef; color:#153d84; font:bold clamp(10px,2.2cqw,14px)/1 Tahoma,Arial,sans-serif;
+}
+.kd-index {
+  display:flex; align-items:center; gap:.08em; position:absolute; top:3%; left:6%;
+  font:bold clamp(12px,3cqw,21px)/1 Arial,sans-serif; letter-spacing:-.04em; white-space:nowrap;
+}
+.kd-index span {font-family:"Times New Roman",serif;font-size:1.03em}
+.kd-index:last-child {inset:auto 6% 3% auto; transform:rotate(180deg)}
+.kd-emblem {font-size:clamp(19px,6.6cqw,46px)}
+.kd-emblem svg {width:1em; height:1em; stroke:currentColor; fill:none; stroke-width:2}
+.kd-pips {display:none}
+@container (min-width:479px) {
+  .kd-emblem:has(+.kd-pips) {display:none}
+  .kd-pips {display:block;position:absolute;inset:24% 24%;font-size:min(2.5cqw,17px)}
+  .kd-pips span {position:absolute;translate:-50% -50%}
+}
+.kd-total {align-self:center; display:grid; justify-items:center;gap:4px; font:bold clamp(15px,3.9cqw,28px)/1 Georgia,serif}
+.kd-total small {font:normal clamp(10px,2.25cqw,16px)/1 Tahoma,Arial,sans-serif;color:#e5f6da}
+.kd-root .kd-card:not(:disabled):hover {filter:brightness(1.08);border-color:#458fdf}
+.kd-root .kd-face[aria-pressed=true],.kd-root .kd-face[aria-pressed=true]~.kd-face {
+  background:#fef1a2; border-color:#a77906; box-shadow:inset 0 0 0 1px #eba526,0 0 4px #fed165;
+}
+.kd-root .kd-card.kd-target {
+  border-color:#d6ff88; box-shadow:0 0 0 2px #d6ff88,0 0 10px 2px #a6ff7b9c; cursor:pointer;
+}
+.kd-root .kd-slot.kd-target {background:#27691b;color:#e4ffd1}
+#xp .kd-root .kd-card:focus-visible {outline:2px dashed #fff; outline-offset:1px; box-shadow:inset 0 0 0 2px #1156c2}
+#xp .kd-root .kd-face[aria-pressed=false]:focus-visible {background-color:#d6edff;background-image:none}
+@container (max-width:390px) {
+  .kd-root .kd-tools {padding-inline:3px;gap:0}
+  .kd-root .kd-tools button {font-size:12px;padding-inline:6px}
+  .kd-moves {font-size:11px;padding-inline:5px}
+  .kd-note {padding:5px 7px;font-size:11.5px}
+  .kd-field {padding-inline:5px}
+  .kd-row {gap:4px}
+  .kd-index {top:3%;left:5%}
+}
+@media (pointer:coarse) {
+  .kd-root :is(.kd-tools,.kd-ask) button {min-height:42px}
+  .kd-row {--step:clamp(24px,4.2cqw,28px)}
+}
+/* Let the fan breathe in portrait. On a short screen the controls move
+   alongside the cards so both the stock and tableau stay in reach. */
+@media (max-width:500px) and (min-height:610px) {
+  .kd-field {padding-top:6svh}
+  .kd-row {--height:20cqw;--back-step:min(6cqw,3.4svh);--step:max(25px,6.5cqw)}
+  .kd-layout {margin-top:4svh}
+  .kd-index {font-size:3.55cqw}
+  .kd-emblem {font-size:7.5cqw}
+}
+@media (min-height:451px) and (max-height:645px) {
+  .kd-board {max-width:max(328px,calc((82svh - 230px) * 2.1))}
+  .kd-field {padding-block:10px}
+}
+@media (max-height:450px) and (min-width:565px) {
+  .kd-root {display:grid;grid-template-columns:145px minmax(0,1fr);grid-template-rows:auto 1fr auto auto}
+  .kd-root .kd-tools {grid-area:1/1;display:grid;grid-template-columns:1fr 1fr;gap:0;padding:2px}
+  .kd-root .kd-tools button {padding-inline:0;font-size:12px;min-height:32px}
+  .kd-moves {grid-column:1/-1;border:none;margin:auto;font-size:12px}
+  .kd-note {grid-area:2/1;padding:5px 6px}
+  .kd-field {grid-area:1/2/3/3;padding:4px 8px}
+  .kd-board {max-width:max(310px,calc((96svh - 177px) * 2.15))}
+  .kd-ask {grid-area:3/1/4/3}
+  .kd-help {grid-area:4/1/5/3}
+  .kd-layout {margin-top:9px}
+}
+@media (forced-colors:active) {
+  .kd-root .kd-card {border:1px solid ButtonText}
+  .kd-root .kd-card.kd-target,.kd-root .kd-card[aria-pressed=true] {outline:2px solid Highlight}
+}

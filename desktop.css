@@ -1,0 +1,155 @@
+/* The 460px CRT and enlarged desktop use the same physical controls. */
+#wallpaper,.xp-paper,.xp-lake,.xp-ui,.xp-zoom{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.xp-lake{image-rendering:pixelated}
+[data-wallpaper=xp] :is(#lake,.xp-lake),[data-wallpaper=lake] :is(#wallpaper,.xp-paper),[data-engine=webgl] #wallpaper{visibility:hidden}
+.xp-ui,#xp{font-family:Tahoma,Verdana,Arial,sans-serif;letter-spacing:0}
+.xp-ui{container-type:inline-size;--task:6.42cqw;--glyph:7.4cqw;color:white;user-select:none}
+.xp-ui :is(svg,button,a){transition:none}
+.xp-ui svg,#xp svg{stroke:none}
+.xp-ui .xp-paints{position:absolute;inset:0;width:0;height:0;overflow:hidden;pointer-events:none}
+.xp-zoom{cursor:zoom-in}
+.xp-zoom:focus-visible{outline-offset:-6px}
+.xp-system,.xp-games,.xp-tools{position:absolute;top:1.1%;bottom:calc(var(--task) + .6%);width:19%;display:grid;grid-template-rows:repeat(4,minmax(0,1fr))}
+.xp-system{left:.4%}
+.xp-tools{left:20.4%}
+.xp-games{right:.4%}
+.crt .xp-bin{display:none}
+.xp-icon{position:relative;display:flex;align-items:center;justify-content:center;flex-direction:column;white-space:nowrap;padding:0;gap:.6cqw;line-height:1.13;font-size:2.69cqw;font-weight:400;color:#fff;text-shadow:1px 1px 1px #001021,0 0 3px #102846;outline-offset:-2px;transition:none}
+.xp-icon svg,.xp-badge,.xp-symbol svg{display:block;position:relative;width:var(--glyph);height:var(--glyph);filter:drop-shadow(1px 1px .7px #101a3375)}
+.xp-badge img{display:block;width:100%;height:100%;object-fit:contain}
+.xp-badge:after{content:"";position:absolute;left:-3%;bottom:-2%;height:40%;width:40%;background:center/100% 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='.5' y='.5' width='15' height='15' rx='1' fill='%23fff' stroke='%23636a87'/%3E%3Cpath fill='%23162387' d='M3 12V3h9L9 6q5 3 4 8-2-4-7-5z'/%3E%3C/svg%3E")}
+[data-xp=luxor] img{border-radius:17%}
+.xp-ui nav .xp-icon :is(svg,img){pointer-events:none}
+.xp-ui nav .xp-name{padding:1px 2px}
+.xp-ui nav .xp-icon:hover .xp-name{text-decoration:underline;text-underline-offset:1px}
+.xp-ui nav .xp-icon:focus{outline:none}
+.xp-ui nav .xp-icon:focus .xp-name,.xp-ui nav .xp-icon:active .xp-name{outline:1px dotted white;outline-offset:-1px;background:#316ac5;color:white;text-shadow:none}
+.xp-ui nav .xp-icon:focus :is(svg,.xp-badge){filter:sepia(.45) saturate(1.35) hue-rotate(165deg) drop-shadow(1px 1px 1px #11305570)}
+/* Luna has a narrow white edge and a second blue highlight under the lip. */
+.xp-taskbar{
+ position:absolute;left:0;right:0;bottom:0;height:var(--task);display:flex;align-items:center;
+ background:linear-gradient(#3168d5 0%,#4993e6 4%,#2157d7 12%,#2663e0 42%,#235dda 78%,#245dd8 92%,#1941a5);
+ box-shadow:inset 0 1px 0 #5ca3ff99;
+ font:400 2.65cqw Tahoma,Arial,sans-serif;white-space:nowrap
+}
+.xp-start{
+ position:relative;display:flex;align-items:center;justify-content:center;width:21%;height:100%;padding-right:1.45cqw;gap:.63cqw;
+ font:bold italic 4.35cqw/1 'Trebuchet MS',Arial,sans-serif;text-shadow:1px 1px 2px #0a3c08;letter-spacing:-.065em;
+ background:radial-gradient(ellipse at 45% 10%,#ccf0ac66,transparent 38%),linear-gradient(#237924,#87be77 8%,#62ac53 17%,#429639 31%,#419639 66%,#5eac43 81%,#33812d 92%,#195914);
+ box-shadow:inset 0 .25cqw .3cqw #b6e8a27d,inset -.6cqw 0 .75cqw #07570b9e,.24cqw 0 .55cqw #0d3290;
+ border-radius:0 2.9cqw 2.9cqw 0 / 0 46% 46% 0
+}
+.xp-start svg{width:5.25cqw;height:4.8cqw;filter:drop-shadow(.7px .8px .6px #122721)}
+.xp-start:hover{filter:brightness(1.11) saturate(1.14)}
+.xp-start[aria-expanded=true],.xp-start:active{filter:brightness(.84);box-shadow:inset 2px 2px 6px #0b531e}
+.xp-taskbar button:focus-visible{outline:1px dotted white;outline-offset:-2px}
+.xp-show{display:grid;place-items:center;width:6%;height:84%;margin-left:1.4cqw}
+.xp-show svg{width:4.75cqw;height:4.75cqw;filter:drop-shadow(1px 1px 1px #08266760)}
+.xp-tray{
+ margin-left:auto;display:flex;align-items:center;justify-content:center;gap:.9cqw;height:100%;padding:0 2.3cqw 0 1cqw;
+ background:linear-gradient(#16adf0 0%,#19b9f9 5%,#0f90e3 14%,#0d8ee1 44%,#0c86d8 78%,#0a77c5 94%,#075fa8);
+ box-shadow:inset 1px 0 #31c5fa,inset 2px 0 1px #0a5eaa66,-1px 0 #092c6f
+}
+.xp-tray button{display:grid;place-items:center;height:90%;min-width:4cqw}
+.xp-tray svg{width:3.85cqw;height:3.85cqw}
+.xp-clock{font-size:2.58cqw;text-shadow:0 1px #134e92}
+@media(max-width:540px){
+ .crt .xp-icon{font-weight:600;font-size:3.12cqw}
+ .crt .xp-ui{--glyph:8.5cqw}
+}
+
+/* Retro Windows XP boot, Welcome / Login and brief greeting screens. */
+.xp-boot{position:absolute;inset:0;z-index:10;container-type:inline-size;font-family:Tahoma,Verdana,Arial,sans-serif;user-select:none;color:#fff}
+.crt .xp-boot{inset:-1px}
+html[data-boot] .xp-boot{display:block}
+html:not([data-boot]) .xp-boot{display:none}
+html[data-boot=loading] .display{background:#000}
+html[data-boot=login] .display,html[data-boot=welcome] .display{background:#00309c}
+html[data-boot] .xp-ui,
+html[data-boot] .xp-large>:is(.xp-paper,.xp-lake,.xp-menu,.xp-window-panel,.xp-context){visibility:hidden}
+html[data-boot] .xp-boot-load,
+html[data-boot] .xp-boot-login{position:absolute;inset:0;display:none}
+html[data-boot=loading] .xp-boot-load{display:flex;flex-direction:column;align-items:center;justify-content:space-between;background:#000;padding:8% 6% 4.5%;cursor:pointer}
+.xp-boot-brand{display:flex;align-items:flex-end;gap:2.5cqw;margin-top:auto}
+.xp-boot-flag{width:12cqw;height:10.5cqw;flex:none;transform:translateY(-22%)}
+.xp-boot-word{display:flex;flex-direction:column;line-height:.95}
+.xp-boot-word span{font:400 2.1cqw/1 Arial,sans-serif;letter-spacing:-.01em;margin-bottom:.3cqw;color:#f3f6ff}
+.xp-boot-word span sup{font-size:.55em;vertical-align:super}
+.xp-boot-word strong{font:700 7.6cqw/.9 'Trebuchet MS',Arial,sans-serif;letter-spacing:-.04em;color:#fff}
+.xp-boot-word strong sup{font:700 4cqw/1 Arial,sans-serif;color:#e85a1c;vertical-align:super;margin-left:.2cqw}
+.xp-boot-word small{font:400 3.7cqw/1.15 Arial,sans-serif;letter-spacing:-.02em;color:#eef2fa;margin-top:.3cqw}
+.xp-boot-bar{
+  position:relative;overflow:hidden;width:27cqw;height:2.4cqw;margin:6cqw 0 auto;
+  border:max(1px,.2cqw) solid #b6b8bc;border-radius:.7cqw;background:#000;padding:.35cqw;
+  display:flex;gap:.35cqw;align-items:stretch
+}
+.xp-boot-bar i{
+  display:block;width:2.3cqw;border-radius:.2cqw;flex:none;
+  background:linear-gradient(#8bc0ff 0%,#3c7ef0 35%,#1d53cb 72%,#5f98ff 100%);
+  animation:xp-boot-slide 1.35s linear infinite
+}
+@keyframes xp-boot-slide{
+  0%{transform:translateX(-11cqw)}
+  100%{transform:translateX(29cqw)}
+}
+.xp-boot-foot{width:100%;display:flex;align-items:flex-end;justify-content:space-between;font:400 1.85cqw/1.25 Arial,sans-serif;color:#cfd4df}
+.xp-boot-foot b{font:italic 900 2.5cqw/1 Arial,sans-serif;letter-spacing:-.04em;color:#f5f6fa}
+
+/* Periwinkle XP Welcome / Login screen */
+html[data-boot=login] .xp-boot-login,
+html[data-boot=welcome] .xp-boot-login{display:flex;flex-direction:column;background:radial-gradient(circle at 8% 12%,#93b8ff88,transparent 30%),linear-gradient(#5a7edc,#5073d4)}
+.xp-login-top{height:12.5%;flex:none;background:#00309c;border-bottom:max(1px,.28cqw) solid #a8c4ff}
+.xp-login-mid{position:relative;flex:1;display:grid;grid-template-columns:1fr max(1px,.2cqw) 1fr;align-items:center;padding:0 5%;gap:4cqw}
+.xp-login-left{display:flex;flex-direction:column;align-items:flex-end;text-align:right;gap:2.5cqw}
+.xp-login-logo{display:flex;align-items:center;gap:1.6cqw}
+.xp-login-logo svg{width:7.2cqw;height:6.3cqw;filter:drop-shadow(0 .3cqw .6cqw #001c6066)}
+.xp-login-logo>div{display:flex;flex-direction:column;align-items:flex-start;line-height:.9}
+.xp-login-logo span{font:400 1.35cqw/1 Arial,sans-serif;color:#eef3ff}
+.xp-login-logo strong{font:700 3.7cqw/1 'Trebuchet MS',Arial,sans-serif;letter-spacing:-.03em}
+.xp-login-logo strong sup{font:700 2cqw/1 Arial,sans-serif;color:#f47d2a;vertical-align:super}
+.xp-login-left p{font:400 2.35cqw/1.3 Tahoma,Arial,sans-serif;color:#fff;text-shadow:0 1px 2px #00237566}
+.xp-login-line{width:100%;height:70%;background:linear-gradient(transparent,#c7d9ff88 20%,#c7d9ff88 80%,transparent)}
+.xp-login-right{display:flex;flex-direction:column;align-items:flex-start}
+.xp-login-user{
+  display:flex;align-items:center;gap:2.1cqw;padding:1.2cqw 2.4cqw 1.2cqw 1.2cqw;border-radius:1cqw;
+  color:#fff;text-align:left;cursor:pointer;border:1px solid transparent;transition:background-color .15s,border-color .15s
+}
+.xp-login-user:is(:hover,:focus-visible){
+  background:linear-gradient(90deg,#1244ab,#1244ab88 70%,transparent);border-color:#9bc0ff99;outline:none
+}
+.xp-login-pic{
+  width:7.4cqw;height:7.4cqw;flex:none;border-radius:.6cqw;
+  border:max(2px,.35cqw) solid #fff;box-shadow:0 .25cqw .8cqw #001c6688
+}
+.xp-login-user:is(:hover,:focus-visible) .xp-login-pic{border-color:#ffd766}
+.xp-login-user strong{font:400 2.85cqw/1.15 Tahoma,Arial,sans-serif;text-shadow:0 1px 2px #00237588}
+.xp-login-welcome{display:none;grid-column:1/-1;justify-content:center;align-items:center;font:700 italic 6.2cqw/1 'Trebuchet MS',Tahoma,sans-serif;color:#fff;text-shadow:0 .25cqw .8cqw #00207088}
+html[data-boot=welcome] :is(.xp-login-left,.xp-login-line,.xp-login-right){display:none}
+html[data-boot=welcome] .xp-login-welcome{display:flex}
+.xp-login-bot{
+  height:12.5%;flex:none;display:flex;align-items:center;justify-content:space-between;gap:2cqw;
+  padding:0 3.5%;background:#00309c;position:relative
+}
+.xp-login-bot:before{
+  content:"";position:absolute;inset:0 0 auto;height:max(2px,.3cqw);
+  background:linear-gradient(90deg,#ef8e2c 0%,#ffd284 42%,#ef8e2c 85%,#5a7edc)
+}
+.xp-login-power{display:flex;align-items:center;gap:1.1cqw;color:#fff;font:400 2.05cqw/1 Tahoma,Arial,sans-serif;cursor:pointer;padding:.6cqw;border-radius:.6cqw}
+.xp-login-power:is(:hover,:focus-visible){background:#ffffff1f;outline:none}
+.xp-login-power i{
+  display:grid;place-items:center;font:700 1.8cqw/1 Arial,sans-serif;font-style:normal;
+  width:3.2cqw;height:3.2cqw;border-radius:.55cqw;border:1px solid #fff;
+  background:linear-gradient(140deg,#ffa590,#ce260d 61%,#97240b);box-shadow:0 1px 2px #0006
+}
+.xp-login-bot small{font:400 1.45cqw/1.25 Tahoma,Arial,sans-serif;color:#e6eeff;text-align:right}
+@media(prefers-reduced-motion:reduce){.xp-boot-bar i{animation:none;transform:translateX(8cqw)}}
+[data-motion=off] .xp-boot-bar i{animation:none;transform:translateX(8cqw)}
+/* Keep enlarged dialog login crisp without blowing up text sizes */
+.xp-large .xp-boot{container-type:inline-size}
+@media(max-width:540px){
+  .xp-login-bot small{display:none}
+  .xp-login-power{font-size:max(11px,3.2cqw)}
+  .xp-login-power i{width:max(18px,4.5cqw);height:max(18px,4.5cqw);font-size:max(10px,2.4cqw)}
+  .xp-login-left p{font-size:max(10px,2.8cqw)}
+  .xp-login-user strong{font-size:max(13px,3.6cqw)}
+}

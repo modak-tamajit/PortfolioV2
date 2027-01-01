@@ -1,0 +1,113 @@
+TAMAJIT MODAK
+Software developer  |  Systems, full-stack and mobile
+Vadodara, Gujarat, India
+
+modaktamajit999@gmail.com
+https://github.com/modak-tamajit
+https://www.linkedin.com/in/modak-tamajit/
+
+EXPERIENCE
+==========
+
+CrackTier  |  Full-stack developer intern
+May 2026 - Present
+- Build and update backend endpoints for a hostel management system.
+- Test request and response flows in Hoppscotch and manage changes
+  with Git and GitHub.
+
+Capabl India  |  Applied AI residency intern
+Agentic AI Saksham Program  |  February - April 2026
+- Worked on the Python backend and API integrations for CareerBot,
+  a team-built job search assistant for the Indian market.
+- Managed GitHub workflows and helped the team publish and deploy
+  the application.
+
+SELECTED PROJECTS
+=================
+
+ForgeOS  |  C11, Linux, POSIX, pthreads
+- Built a terminal environment with a shell, editor, process monitor,
+  16 MiB free-list allocator and dynamically loaded modules.
+- Developed an HTTP server with an eight-thread worker pool.
+- The allocator harness passed 84 assertions across nine tests.
+  Stress runs also logged allocation failures under investigation.
+  https://github.com/modak-tamajit/ForgeOS
+
+EchoNav  |  Kotlin, CameraX, TensorFlow Lite
+- Wrote the first Android implementation for a shared project.
+  Added a foreground service and revised the detector that turns
+  camera observations into speech or vibration cues.
+  https://github.com/manav-Mnv/EchoNav
+
+N.E.X.U.X  |  TypeScript
+- Adapted a childhood game into a computer science mystery inspired
+  by Bengali detective stories. Worked on the initial build and
+  revised its interface.
+
+Extracta  |  Swift, SwiftUI, Vision OCR, NSDataDetector
+- Built on-device text recognition, analysis and task services to
+  turn screenshots into proposed reminders, tasks and notes.
+  https://github.com/modak-tamajit/Extracta
+
+Maa Ambika Sweets  |  Next.js, React, TypeScript, Canvas
+- Built a responsive storefront with scroll-driven animation,
+  image preloading, structured metadata and WhatsApp enquiries.
+  https://github.com/modak-tamajit/Maa-Ambika-Sweets
+
+Schedulix  |  Python
+- Built a CPU scheduling simulator to compare FCFS, SJF, SRTF,
+  Round Robin and Priority scheduling with Gantt charts and metrics.
+  https://github.com/modak-tamajit/Schedulix
+
+COMMUNITY
+=========
+
+GitHub Campus Expert
+- Teach Git through paired exercises where students take turns
+  predicting what a collaborator can see after each command.
+
+Open Source Connect India  |  Campus lead and contributor
+July 2026 - Present
+- Mentored 54 student contributors on issues, branches, pull requests
+  and merges. Contributed to two open-source projects.
+
+Swift Coding Club, Parul University  |  Core member and iOS developer
+August 2025 - Present
+- Build SwiftUI apps with peers. Helped run a Git and GitHub workshop
+  for about 100 students covering commits, push, pull and Bash basics.
+
+PU DAO  |  Core member  |  2026 - Present
+- Led Web3 and blockchain sessions and organised community events.
+
+Google NXT Hub  |  GitHub workshop and open-source mentor  |  2026
+- Guided students preparing for GSoC through project discovery
+  and contribution workflows. Taught branching and pull requests.
+
+TECHNICAL SKILLS
+================
+Languages     C, C++, Python, JavaScript, TypeScript, Swift, Kotlin, Java
+Web           React, Next.js, Node.js, Express, HTML, CSS, REST APIs
+Mobile        SwiftUI, Jetpack Compose, CameraX, TensorFlow Lite
+Data          MySQL, MongoDB, Firebase, SQLite
+Tools         Linux, POSIX, pthreads, Bash, Git, GitHub, Postman,
+              Hoppscotch, VS Code
+
+EDUCATION
+=========
+Parul University, Vadodara  |  2025 - Expected May 2029
+Bachelor of Computer Applications (Honours)  |  CGPA 8.59/10
+Cloud Computing with a minor in Videography and Video Editing
+
+CERTIFICATIONS
+==============
+- App Development with Swift Associate, Apple / Certiport, 940/1000
+- LFD121 Developing Secure Software, Linux Foundation
+- Practical GitHub Actions, LinkedIn
+- Oracle Data Platform 2025 Certified Foundations Associate, Oracle
+- Python Programming for Agentic AI, Capabl India
+
+HACKATHONS
+==========
+- Semi-finalist, Smart India Hackathon 2026
+- Semi-finalist, Vadodara Hackathon 6.0
+- Participant, Bharatiya Antariksh Hackathon 2026 (ISRO)

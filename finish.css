@@ -1,0 +1,198 @@
+/* Shared navigation, touch targets and compatibility desk. */
+:where(main,footer) :is(a,button,summary,input,textarea,select):where(:not(dialog *)) {scroll-margin-top:calc(var(--top) + 12px)}
+#bar .tools :is(button,a),#bar .mark{min-height:44px;min-width:44px}
+#bar .mark{display:grid;place-items:center}
+#bar .contact-link[aria-current]{background:var(--accent)}
+#nav,#bar .plain-nav nav{
+ display:grid;position:absolute;right:var(--pad);top:calc(100% + 8px);
+ padding:14px 24px;width:min(340px,90vw);max-height:calc(100dvh - var(--top) - 16px);
+ overflow:auto;overscroll-behavior:contain;
+ background:linear-gradient(180deg,rgba(28,34,46,.72),rgba(14,18,26,.68));
+ backdrop-filter:blur(34px) saturate(190%);-webkit-backdrop-filter:blur(34px) saturate(190%);
+ border:1px solid rgba(255,255,255,.18);border-radius:18px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 22px 48px rgba(0,0,0,.46)
+}
+#bar #nav{display:grid;grid-template-columns:100%}
+#bar #nav a,#bar .plain-nav a{font-size:clamp(17px,1.4vw,23px);letter-spacing:-.026em;line-height:1.25;padding:9px 0;font-weight:450}
+#nav a{justify-content:space-between}
+#bar #nav a:after{content:"→" / "";position:static;transform:none;width:auto;height:auto;color:#999fa9;font-size:.84em;background:transparent}
+#bar #nav a[aria-current]:after{content:"●" / "";color:var(--accent);font-size:.54em}
+.desk-mode{margin-top:9px;border-top:1px solid var(--line);padding:13px 0 4px;display:flex;align-items:center;justify-content:space-between;font-size:14px;min-height:48px;color:#dedee1}
+.desk-mode span{font:400 12px Plex;text-transform:uppercase;color:var(--accent)}
+.desk-mode:hover{color:var(--accent)}
+html:not([data-motion]) .plain-nav{display:block}
+.plain-nav summary{font:500 15px DM;min-height:44px;cursor:pointer;align-content:center;padding-inline:8px}
+html:not([data-motion]) #bar .tools{margin-left:auto}
+html:not([data-motion]) .plain-nav:not(:focus-within) nav{display:none}
+:where(#bar,.switchboard,.essays) a:focus-visible{outline-offset:3px}
+html:not([data-motion]) .rig .crt{display:block!important}
+html:not([data-motion]) .crt :is(.xp-ui,#lake,.wake){display:none!important}
+[data-engine] .inspect{
+ position:absolute;bottom:clamp(18px,3.2svh,50px);left:50%;transform:translateX(-50%);display:flex;
+ align-items:center;gap:clamp(12px,1.6vw,34px);font:400 11px/1.4 Plex,monospace;
+ letter-spacing:.07em;text-transform:uppercase;white-space:nowrap;
+ color:#fffaf2;text-shadow:0 1px 4px black
+}
+.inspect [data-xp] svg{color:var(--accent);width:21px;height:21px}
+[data-engine=flat] .inspect .orbit,[data-inspect=true] .inspect [data-xp]{display:none}
+[data-engine] .inspect button{min-height:44px}
+[data-inspect=true] .inspect{gap:10px}
+html[data-engine=flat] .wash{background:linear-gradient(90deg,#05070ad9 2%,transparent 56%),linear-gradient(#040507b0,transparent 22% 80%,#030507ba)}
+html[data-motion=off] .scene .graphic g{animation:none}
+[data-asleep] :is(.rain i,.graphic g,.scroll-cue span:before){animation-play-state:paused}
+#study .case-jumps [aria-current]{text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:1px}
+#study .case-jumps button{min-width:44px}
+#study :where(.case-heading,.case-findings,.case-demo):focus{outline:none}
+:where(#study,#lab,#devops) :where(button,a){touch-action:manipulation}
+#study .case-content :is(button,a:not(p a)),#lab :is(button,.lab-case),#devops :is(button,.case-related){min-height:44px}
+#study .case-content input[type=range],#devops input[type=range]{min-height:32px}
+#study .panel-bar{z-index:5}
+#study .case-content :where(a,button,select,input,textarea){scroll-margin-bottom:18px}
+@media(max-width:880px),(max-aspect-ratio:1/1){
+ #bar nav[aria-label=Main]{position:static;transform:none;gap:2px;padding:3px 6px}
+ #bar nav[aria-label=Main] a{padding:0 10px;min-height:38px;font-size:13px}
+ #bar .mark{min-width:38px;min-height:38px}
+ #bar .mark svg{width:34px;height:34px}
+ #bar .contact-link{height:38px;min-height:38px;padding:0 13px;gap:6px;font-size:13px}
+ [data-engine] .inspect{bottom:13px}
+ .intro .social a{width:44px;justify-content:center}
+ .intro .social{gap:0;left:calc(var(--pad) - 10px)}
+ html[data-engine=flat] .wash{background:linear-gradient(#040509 0%,#040509b0 36%,transparent 54%,transparent 81%,#040509 96%)}
+ [data-engine=flat][data-screen=work] .scene .wash{background:linear-gradient(#040509 0%,transparent 14%,transparent 38%,#040509e6 53%,#040509 58%)}
+}
+@media(max-width:685px){
+ [data-engine] .inspect{left:57%;gap:6px}
+ [data-engine] .inspect button{width:44px;gap:0}
+ .inspect button span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ [data-inspect=true] .inspect{left:50%}
+ .inspect .orbit[aria-pressed=true]{width:auto;min-width:76px;gap:7px}
+ .inspect .orbit[aria-pressed=true] span{position:static;clip-path:none;width:auto;height:auto}
+ .scroll-cue{font-size:0;min-width:44px;justify-content:flex-end}
+ .scroll-cue span{font-size:11px}
+}
+@media(max-width:540px) and (max-height:745px){
+ [data-engine] .inspect{bottom:5px}
+}
+@media(max-width:440px){
+ #bar{padding-inline:4vw}
+ #bar .mark{min-width:34px;min-height:34px}
+ #bar .mark svg{width:30px;height:30px}
+ #bar nav[aria-label=Main]{gap:0;padding:2px 4px}
+ #bar nav[aria-label=Main] a{padding:0 8px;min-height:34px;font-size:12px}
+ #bar .contact-link{height:34px;min-height:34px;padding:0 10px;gap:5px;font-size:12px}
+}
+@media(max-width:365px){
+ [data-engine] .inspect{left:61%;gap:0}
+ .intro .social{left:3px}
+ #bar .contact-link{padding:0 9px;gap:4px}
+ #bar .tools{gap:5px}
+ #study .panel-bar{padding-inline:3.4%}
+ #study .case-jumps{gap:5px}
+ #study #case-count{letter-spacing:0}
+}
+@media(max-height:620px) and (min-width:540px){
+ [data-engine] .inspect{left:auto;right:var(--pad);top:calc(min(100svh,var(--screen)) - 54px);bottom:auto;
+ transform:none;background:#04060ae0;border-radius:26px;padding-inline:12px;gap:8px}
+ [data-engine] .inspect button{width:44px}
+ .inspect button span{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+}
+@media(max-height:530px){
+ :root{--top:58px}
+ .bio{margin-top:69px}
+ .scroll-cue{display:none}
+ .projects .index{padding-bottom:35px}
+ #bar .mark svg{width:36px}
+ #bar .tools .ring,#bar .tools .contact-link{min-height:44px}
+}
+@media(forced-colors:active){
+ a{text-decoration:underline}
+ button{border:1px solid ButtonText}
+ :is(button,a)[aria-current]{outline:2px solid Highlight}
+}
+
+/* Keep the PC and work index side by side on short landscape screens.
+   A minimum height leaves the last row reachable with normal scrolling. */
+@media(min-width:540px) and (max-height:620px) and (min-aspect-ratio:6/5){
+ :root{--screen:max(100svh,385px);--pad:4.3vw;--top:58px}
+ .frame{align-items:center}
+ .intro .bio{width:40vw;max-width:40vw;margin-top:8px}
+ .bio .eyebrow{font-size:10px}
+ .bio h1{font-size:clamp(42px,min(8vw,14svh),75px);line-height:.92;margin-top:9px}
+ .bio h1 br{display:block}
+ .bio h1 em{margin-left:-.02em}
+ .bio .lede{width:100%;margin-top:12px;font-size:clamp(13px,2vw,16px);line-height:1.3}
+ .bio .actions{gap:1.1em;margin-top:10px;font-size:14px}
+ .bio .primary{gap:.5em;padding:.4em 1em;min-height:44px}
+ .bio .story{gap:.3em}
+ .intro .social{bottom:1px}
+ .intro .social a{min-width:44px}
+ .desk-note,.scroll-cue{display:none}
+ html[data-engine] .scene .wash{background:linear-gradient(90deg,#03060ae8,#03060ac2 29%,#05070a14 50%,transparent 65%),linear-gradient(#01030862,transparent 20% 78%,#03060aab)}
+ .interlude{top:44%;font-size:4.1vw;transform:translateY(-50%)}
+ .projects .index{width:41vw;max-width:none;padding:35px 0 0}
+ .projects .eyebrow{display:none}
+ .projects h2{font-size:clamp(31px,4.65vw,52px);margin:0}
+ .projects .rows{margin-top:13px}
+ .study-link{font-size:clamp(19px,2.75vw,27px);padding:clamp(7px,1.6svh,12px) 0}
+ .study-link small{font-size:12px;margin-top:3px}
+ html[data-engine] .work-only{left:71%;top:52%;width:43%;height:80%}
+ html[data-engine=webgl] .poster b{display:block;font-size:22px}
+ html[data-engine=webgl] .poster span{font-size:10px}
+ html[data-engine=flat] .work-only{height:54%}
+ html:not([data-motion]) .rig{width:100%;left:0;top:4%}
+}
+@media(min-width:540px) and (max-width:680px) and (max-height:620px) and (min-aspect-ratio:6/5){
+ .bio .primary{padding-inline:9px}
+ .bio .actions{font-size:13px;gap:12px}
+ .bio .story svg{display:none}
+ .intro .social{bottom:0}
+ .projects .index{width:46vw}
+}
+@media(max-width:540px) and (max-height:620px){
+ [data-engine] .inspect{top:auto;bottom:6px}
+}
+@media(prefers-reduced-motion:no-preference){
+ [data-motion=on] .paper .appear>*{animation:rise .52s ease-out}
+}
+
+@media(max-width:880px) and (min-width:540px) and (min-height:621px){
+ [data-engine] .inspect{left:53%}
+}
+@media(min-width:540px) and (max-height:370px) and (min-aspect-ratio:6/5){
+ .projects .index{align-self:flex-start;padding-top:68px}
+ .study-link{padding:6px 0;font-size:18px}
+ .study-link small{font-size:12px;margin-top:2px}
+ .projects .rows{margin-top:8px}
+ html[data-engine=webgl] .work-only{top:48%;height:67%}
+ .projects h2{font-size:29px}
+}
+
+/* Keep the handwritten pointer in the same place during the upgrade. */
+@media(min-width:1051px) and (min-aspect-ratio:6/5){
+ .desk-note{left:36%;top:18%}
+}
+@media(min-width:881px) and (min-height:621px){
+ [data-engine] .inspect [data-xp]{min-width:135px}
+}
+
+/* No-script cover fits the same tilted screen as the live wallpaper. */
+html:not([data-motion]) .rig .crt{
+ top:25.8%;left:53.2%;width:20.86%;height:30.1%;clip-path:polygon(0% 7%,96% 0,100% 85%,3% 100%)
+}
+html:not([data-motion]) .rain{display:none}
+html:not([data-motion]) .rig{
+ width:min(109.8vw,calc(1.777 * var(--screen)));transform:translate(calc(64.2vw - 64.2%),calc(.407 * var(--screen) - 40.7%))
+}
+@media(max-width:539px),(max-aspect-ratio:1/1),(max-width:880px) and (min-height:621px),(max-width:880px) and (max-aspect-ratio:6/5){
+ html:not([data-motion]) .rig{width:min(166vw,calc(1.157 * var(--screen)));transform:translate(calc(45.9vw - 64.2%),calc(.649 * var(--screen) - 40.7%))}
+}
+
+/* Give the hero copy breathing room beside the CRT and tower. */
+@media(min-width:881px) and (min-aspect-ratio:1/1){
+ .intro .bio .lede{width:min(23em,29vw)}
+ .intro .bio .actions{gap:clamp(16px,2vw,36px)}
+}
+@media(min-width:881px) and (max-width:1030px) and (min-aspect-ratio:1/1){
+ .intro .bio .primary{padding-inline:1em;gap:.66em}
+ .intro .bio .story{gap:.45em}
+}

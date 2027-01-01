@@ -1,0 +1,30 @@
+/* The objects are shared by the flat gallery and the offline case headings. */
+:is(.poster .graphic,.case-heading .plate) text{letter-spacing:normal;text-transform:none}
+.poster .graphic g{animation:none}
+[data-engine=flat] .poster{
+  display:grid;
+  grid-template-rows:auto auto minmax(0,1fr) auto;
+  grid-template-columns:minmax(0,1fr);
+  padding:4% 6%;
+  background:radial-gradient(ellipse 75% 72% at 62% 53%,color-mix(in srgb,var(--tint) 14%,#0e1522),transparent),#080f17;
+}
+[data-engine=flat] .poster .graphic{
+  position:static;
+  width:100%;
+  height:100%;
+  min-height:0;
+  filter:drop-shadow(0 2cqw 1.4cqw #0005);
+}
+[data-engine=flat] .poster b{font-size:9cqw}
+[data-engine=flat] .poster :is(small,span){font-size:clamp(10px,3cqw,14px)}
+[data-engine=flat] .poster span svg{color:var(--tint)}
+[data-engine=flat] .work-only:hover .graphic{transform:none}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  [data-engine=flat][data-motion=on] .poster .graphic{transition:transform .28s ease-out}
+  [data-engine=flat][data-motion=on] .work-only:hover .graphic{transform:translateY(-1%) scale(1.025)}
+}
+@media(min-width:540px) and (max-height:620px) and (min-aspect-ratio:6/5){
+  [data-engine=flat] .poster{grid-template-rows:minmax(0,1fr) auto;padding:2% 5%}
+  [data-engine=flat] .poster :is(b,small){display:none}
+  [data-engine=flat] .poster span{justify-self:center;font-size:11px}
+}

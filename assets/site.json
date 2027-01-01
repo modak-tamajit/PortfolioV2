@@ -1,0 +1,61 @@
+{
+  "profile": {
+    "firstName": "Tamajit",
+    "lastName": "Modak",
+    "role": "Software developer",
+    "intro": "I build systems in C, make mobile apps and teach Git as a",
+    "highlight": "GitHub Campus Expert.",
+    "location": "India",
+    "timezone": "Asia/Kolkata",
+    "email": "modaktamajit999@gmail.com",
+    "github": "https://github.com/modak-tamajit",
+    "linkedin": "https://www.linkedin.com/in/modak-tamajit/"
+  },
+  "theme": {
+    "accent": "#ffa263",
+    "base": "#05070a",
+    "white": "#fff9ee",
+    "soft": "#bbbfc7",
+    "ice": "#98d4ff"
+  },
+  "desk": {
+    "year": "2008",
+    "owner": "Tamajit",
+    "processor": "Intel Pentium",
+    "memory": "2 GB RAM",
+    "storage": "256 GB",
+    "note": "Try it yourself.",
+    "wallpaper": "windows-xp.jpg",
+    "icons": {
+      "maxpayne": "maxpayne.ico",
+      "igi": "igi.png",
+      "luxor": "luxor.jpg",
+      "hitman": "hitman.jpg"
+    }
+  },
+  "images": {
+    "portrait": "portrait.webp",
+    "journal": "off-campus.webp",
+    "sweets": "ambika-125.jpg",
+    "desk": "desk.webp",
+    "social": "social.jpg",
+    "favicon": "monogram.svg"
+  },
+  "links": {
+    "sweets": "https://www.maaambikasweets.live/",
+    "enquiry": "https://github.com/modak-tamajit/Maa-Ambika-Sweets"
+  },
+  "drafts": {
+    "opportunities": "I’m reaching out about a [role or internship] with [team]. I came across your work on [project], and I think your experience with [specific detail] could be a good fit.\n\nThe role involves [brief description]. You can find the details here [link].\n\nWould you be open to a short conversation [suggested time]?",
+    "community": "I help organise [community or club]. We’re planning [event] for [audience] on [date] in [location or online].\n\nWould you be interested in leading a session on [topic]? We have about [duration] and would love students to leave knowing how to [goal].\n\nLet me know what you’d need from us.",
+    "collaboration": "I’m building [project] to help [who it’s for] with [problem]. Your work on [project or feature] caught my eye.\n\nI’ve already built [current progress]. I’d love your help with [specific challenge]. Here’s the code or a demo [link].\n\nWould you be interested in working on this together?",
+    "hello": "I found your portfolio through [where you found it]. The part about [something that stood out] reminded me of [your own experience].\n\nI was curious about [your question]."
+  },
+  "music": {
+    "title": "Dad’s Walkman",
+    "caption": "My father had a silver Sony CD Walkman. I’d borrow it to listen to his music.",
+    "artist": "Kishore Kumar",
+    "demoWhenEmpty": true,
+    "tracks": []
+  }
+}

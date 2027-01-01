@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-wallpaper="xp">
+<meta charset="utf-8">
+<title>First PC · Render the static desk</title>
+<style>
+body{font:16px/1.5 system-ui;background:#111827;color:#eff6ff;margin:2% auto;width:min(96%,1000px)}
+#frame{display:block;width:100%;height:auto}a{color:#ffbf88;font-size:1.25em}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+</style>
+<h1>Static desk</h1>
+<p>Run the build, then start <code>node preview.mjs 4908 models/still.html</code> and open the preview root. Save the image as <code>assets/desk.webp</code>. The live XP layer fills the blank screen.</p>
+<a hidden download="desk.webp">Save desk.webp</a>
+<pre>Rendering…</pre>
+<canvas id="frame"></canvas>
+<a id="save-player" hidden download="walkman.webp">Save walkman.webp</a>
+<canvas id="player" style="display:block;width:580px;height:540px;max-width:100%"></canvas>
+<div hidden>
+  <img id="wallpaper" alt="" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='8'%3E%3Crect width='8' height='8' fill='%2311151a'/%3E%3C/svg%3E">
+  <canvas id="lake" width="480" height="340"></canvas>
+  <i class="monitor"></i><i class="tower"></i><i class="crt"></i><i class="walkman-hit"></i>
+</div>
+<script src="scene.min.js"></script>
+<script>
+(async()=>{
+  const get=s=>document.querySelector(s);
+  await get('#wallpaper').decode();
+  const canvas=get('#frame'),draw=await window.createDesk(canvas,()=>{},()=>{});
+  if(!draw)throw new Error('WebGL 2 is required to render a new desk.');
+  draw({p:0,w:1672,h:941,small:false,x:0,y:0,orbit:0,inspect:0,chosen:0,time:0,still:true,on:true});
+  canvas.toBlob(blob=>{
+    const link=get('a');link.href=URL.createObjectURL(blob);link.hidden=false;
+    const positions=Array.from(document.querySelectorAll('i'),el=>el.className+' '+el.style.cssText);
+    get('pre').textContent=canvas.width+' × '+canvas.height+' · '+blob.size+' bytes\n'+positions.join('\n');
+  },'image/webp',.94);
+  const model=window.createWalkman(get('#player'),()=>{});
+  model.rest();
+  get('#player').toBlob(blob=>{
+    const link=get('#save-player');link.href=URL.createObjectURL(blob);link.hidden=false;
+  },'image/webp',.925);
+})().catch(err=>document.querySelector('pre').textContent=err.message);
+</script>
+</html>

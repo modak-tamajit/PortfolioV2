@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title description">
+  <title id="title">Tamajit Modak — Software developer and GitHub Campus Expert</title>
+  <desc id="description">Beside Tamajit’s name, an old computer monitor shows the last light over a pixel lake.</desc>
+  <defs>
+    <radialGradient id="ink" cx=".74" cy=".47" r=".65">
+      <stop stop-color="#21334f"/><stop offset=".52" stop-color="#101825"/><stop offset="1" stop-color="#06090d"/>
+    </radialGradient>
+    <linearGradient id="edge" x2=".65" y2="1">
+      <stop stop-color="#fff4d8"/><stop offset=".7" stop-color="#b6b6b8"/><stop offset="1" stop-color="#858c9a"/>
+    </linearGradient>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#102444"/><stop offset=".34" stop-color="#566396"/>
+      <stop offset=".62" stop-color="#fc9872"/><stop offset=".7" stop-color="#ffc577"/>
+      <stop offset=".71" stop-color="#765780"/><stop offset="1" stop-color="#192b52"/>
+    </linearGradient>
+    <pattern id="lines" width="2" height="4" patternUnits="userSpaceOnUse">
+      <path stroke="#0e1427" stroke-opacity=".29" d="M0 1h2"/>
+    </pattern>
+    <clipPath id="glass">
+      <path d="M759 169Q915 158 1066 169Q1079 170 1080 182Q1088 295 1080 404Q1079 416 1066 417Q915 427 759 417Q746 416 745 404Q737 295 745 182Q746 170 759 169Z"/>
+    </clipPath>
+  </defs>
+  <path fill="url(#ink)" d="M0 0h1200v630H0z"/>
+  <path transform="translate(76 65) scale(1.36)" fill="#ffa263" d="M5 3H32L27 10H18L10 33H2L10 10H2ZM15 33 26 14H33L34 22L44 3H51L48 33H40L42 20L35 33H28L27 23L22 33Z"/>
+  <g fill="#fff9ee" font-family="Arial, sans-serif">
+    <text x="72" y="269" font-size="146" letter-spacing="-8">Tamajit</text>
+    <text x="72" y="417" font-family="Georgia, serif" font-size="172" letter-spacing="-9" font-style="italic">Modak<tspan fill="#ffa263">.</tspan></text>
+    <text x="83" y="548" font-size="28" letter-spacing="-.6">Software developer <tspan fill="#ffa263"> / </tspan> GitHub Campus Expert</text>
+  </g>
+  <ellipse cx="910" cy="533" rx="246" ry="14" fill="#03060b" opacity=".55"/>
+  <path d="M825 467h175l-11 44q32 5 45 12v11H791v-11q13-7 45-12Z" fill="#4b5264" stroke="#868993" stroke-width="2"/>
+  <path d="M791 524q120-18 243 0" fill="none" stroke="#aaa8a6" stroke-width="3"/>
+  <path d="M728 136q185-17 369 0 19 2 19 18v306q0 13-13 16-190 30-381 0-13-2-13-16V154q0-16 19-18Z" fill="url(#edge)"/>
+  <path d="M747 159q168-14 331 0 13 1 14 12 9 124 0 244-1 10-13 12-167 12-333 0-12-2-13-12-8-120 0-244 1-11 14-12Z" fill="#373b48" stroke="#ece3d6" stroke-width="3"/>
+  <g clip-path="url(#glass)">
+    <path fill="url(#sky)" d="M728 156h365v276H728z"/>
+    <path d="M787 222h3m51-31h3m15 44h2m188-40h2m-298 63h3m262-41h3m-24 32h2m-68-64h3" stroke="#fff9ee" stroke-width="3"/>
+    <circle cx="931" cy="314" r="37" fill="#ffe4ae"/>
+    <path fill="#674866" d="M732 347v-45h35v-10h37v-9h19v10h18v9h15v9h20v9h16v9h16v9h54v-10h15v-10h26v-10h17v-9h25v-10h61v58Z"/>
+    <path fill="#182748" d="M732 350v-51h34v8h18v7h10v-42h-8l14-27 13 27h-8v49h17v7h20v6h18v7h20v9Zm244 0v-10h20v-8h16v-6h14v-46h-9l16-31 14 31h-9v38h13v-10h15v-13h27v55Z"/>
+    <path stroke="#ffbc83" stroke-width="4" d="M899 350h59m-69 9h36m7 0h32m-56 10h39m8 0h12m-65 10h10m7 0h29m-40 11h45m-27 12h10"/>
+    <path stroke="#838db3" stroke-width="3" d="M782 368h84m-33 23h32m-87 15h38m166-46h33m-41 21h62m-32 17h53"/>
+    <path fill="url(#lines)" d="M728 156h365v276H728z"/>
+  </g>
+  <circle cx="1054" cy="456" r="14" fill="#8b909a" stroke="#fff9ee" stroke-width="2"/>
+  <circle cx="1024" cy="456" r="3.5" fill="#ffaf69"/>
+  <path d="M869 459h17m17 0h17m17 0h17" stroke="#626976" stroke-width="6" stroke-linecap="round"/>
+</svg>

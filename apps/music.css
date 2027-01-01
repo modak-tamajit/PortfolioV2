@@ -1,0 +1,123 @@
+/* Classic Windows XP hardware player dialog for Dad's Sony CD Walkman. */
+.walkman-hit{position:absolute;left:88.43%;top:73.67%;width:9.39%;aspect-ratio:1.36;min-height:44px;min-width:44px;transform:translate(-50%,-50%);pointer-events:auto;border-radius:50%}
+html:not([data-motion]) .walkman-hit{display:none}
+.wm-tag{position:absolute;left:47%;top:90%;transform:translateX(-50%);font:11px/1.1 Plex,monospace;text-transform:uppercase;letter-spacing:.065em;display:flex;align-items:center;gap:6px;padding:7px 9px 7px 7px;background:#0a101cec;color:#fce7cd;border-radius:16px;border:1px solid #ffd4bd55;box-shadow:0 2px 6px #08061399;transition:background-color .2s,color .2s;white-space:nowrap}
+.wm-tag svg{width:12px;height:12px;color:#ffa263}
+.walkman-hit:is(:hover,:focus-visible) .wm-tag{background:#ffad71;color:#070b19}
+.walkman-hit:is(:hover,:focus-visible) svg{color:inherit}
+
+#music{
+  margin:auto;inset:0;width:min(760px,95vw);max-height:94dvh;height:fit-content;animation:none;
+  background:#ece9d8;color:#111;color-scheme:light;
+  border:3px solid #0054e3;border-radius:8px 8px 3px 3px;
+  box-shadow:0 0 0 1px #00369c,0 22px 90px #000b;overflow:auto;
+  font:12px/1.35 Tahoma,"Segoe UI",Arial,sans-serif;letter-spacing:0;text-shadow:none;
+}
+#music::backdrop{background:#020712b8;backdrop-filter:blur(5px)}
+.listen-bar,.wm-list h3,.wm-timeline,.wm-buttons,.wm-lid{display:flex;align-items:center;justify-content:space-between}
+.listen-bar{
+  position:sticky;top:0;z-index:5;min-height:28px;padding:2px 5px 2px 9px;
+  background:linear-gradient(#0058e6 0%,#3a93ff 5%,#288eff 9%,#127dff 16%,#036ffc 38%,#0262ee 56%,#0057e5 78%,#0049d1 94%,#0039b3);
+  color:#fff;text-shadow:1px 1px 1px #12356c;box-shadow:inset 0 1px 0 #ffffff40;
+}
+.listen-bar strong{font:700 13px/1.2 Tahoma,Arial,sans-serif;letter-spacing:0;margin:0}
+.wm-close{
+  position:relative;display:grid;place-items:center;width:22px;height:22px;
+  border:1px solid #fff;border-radius:3px;color:#fff;cursor:pointer;
+  background:radial-gradient(ellipse at 25% 12%,#ffd2be,transparent 48%),linear-gradient(145deg,#e97450,#d64322 48%,#b92a0e);
+  box-shadow:inset 1px 1px 1px #ffb09e,inset -1px -1px 2px #8a1907,0 1px 1px #002ca3;
+}
+.wm-close:before{
+  content:"";display:block;width:11px;height:11px;background:currentColor;
+  clip-path:polygon(0 0,24% 0,50% 33%,76% 0,100% 0,64% 50%,100% 100%,76% 100%,50% 67%,24% 100%,0 100%,36% 50%);
+}
+.wm-close:hover{filter:brightness(1.15)}
+.wm-close:active{filter:brightness(.86)}
+
+.wm-album{display:grid;grid-template-columns:1.05fr 1fr;gap:14px;padding:12px 14px 14px;align-items:stretch}
+.wm-cover{display:flex;flex-direction:column;gap:8px;min-width:0}
+.wm-deck{
+  display:flex;flex-direction:column;gap:6px;padding:8px;
+  background:#d8d5c5;border:1px solid #919b9c;
+  box-shadow:inset 1px 1px #fff,inset -1px -1px #aca899;
+}
+.wm-stage{
+  position:relative;width:100%;aspect-ratio:580/540;overflow:hidden;
+  background:radial-gradient(ellipse at 50% 56%,#303948,#141a26 78%);
+  border:2px solid #808080;box-shadow:inset 1px 1px #404040,inset -1px -1px #fff;
+}
+.wm-fallback,#wm-canvas{display:block;width:100%;height:100%;object-fit:contain}
+.wm-fallback{padding:3%}
+.wm-deck.ready-3d .wm-fallback{display:none}
+#wm-canvas{cursor:grab}
+#wm-canvas:active{cursor:grabbing}
+.wm-deck.loading .wm-stage{border-color:#0054e3}
+
+/* Classic green-on-dark LCD readout bar */
+.wm-lid{
+  gap:8px;padding:5px 9px;background:#1d271d;color:#a8d594;
+  border:1px solid #404040;box-shadow:inset 1px 1px #0d140d,inset -1px -1px #fff;
+  font:11px/1.2 "Lucida Console",Consolas,Plex,monospace;
+}
+.wm-lid span{letter-spacing:.06em;text-transform:uppercase;color:#8bb979}
+.wm-lid b{color:#d8f8c4;white-space:pre;font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.wm-caption{font:11.5px/1.4 Tahoma,Arial,sans-serif;color:#444;margin:0;padding:0 2px}
+
+/* Right pane: classic XP white Playlist box + beveled transport buttons */
+.wm-list{display:flex;flex-direction:column;min-width:0}
+.wm-list h3{
+  font:700 12px/1.2 Tahoma,Arial,sans-serif;color:#003399;
+  padding:2px 2px 6px;margin:0;border-bottom:1px solid #aca899;
+}
+.wm-list h3 small{font:400 11px/1.2 Tahoma,Arial,sans-serif;color:#555;letter-spacing:0}
+.wm-tracks{
+  flex:1;min-height:110px;max-height:240px;overflow:auto;margin:6px 0 8px;padding:2px;
+  background:#fff;border:1px solid #7f9db9;box-shadow:inset 1px 1px #d9dfe6;
+  scrollbar-width:thin;
+}
+.wm-tracks button{
+  display:grid;grid-template-columns:26px 1fr;align-items:center;width:100%;
+  min-height:36px;text-align:left;padding:5px 7px;border-radius:0;color:#111;
+  font:11.5px/1.25 Tahoma,Arial,sans-serif;overflow-wrap:anywhere;cursor:default;
+}
+.wm-tracks button:hover:not([aria-current]){background:#eef3fc}
+.wm-tracks button[aria-current]{background:#316ac5;color:#fff}
+.wm-tracks button[aria-current] small,.wm-tracks button[aria-current] i{color:#e6efff}
+.wm-tracks small{grid-row:span 2;font:11px/1 "Lucida Console",Consolas,monospace;color:#666}
+.wm-tracks i{font:normal 11px/1.2 Tahoma,Arial,sans-serif;color:#555}
+
+.wm-deck-controls{
+  padding:10px;background:#ece9d8;border:1px solid #aca899;
+  box-shadow:inset 1px 1px #fff,1px 1px #fff;
+}
+.wm-current{text-align:center;font:700 12px/1.25 Tahoma,Arial,sans-serif;color:#111;overflow-wrap:anywhere}
+.wm-timeline{
+  gap:8px;margin:8px 0 10px;font:11px/1 "Lucida Console",Consolas,monospace;
+  color:#333;font-variant-numeric:tabular-nums;
+}
+.wm-timeline input{min-width:0;flex:1;height:20px;cursor:pointer;accent-color:#0054e3}
+.wm-buttons{gap:8px;justify-content:center}
+.wm-buttons button{
+  display:grid;place-items:center;width:36px;height:28px;color:#111;
+  background:linear-gradient(#fff,#ece9d8 52%,#d6d2c2);
+  border:1px solid #003c74;border-radius:3px;
+  box-shadow:inset 1px 1px #fff,inset -1px -1px #b8b3a2;
+}
+.wm-buttons button:hover{box-shadow:inset 0 0 0 2px #f9c34d}
+.wm-buttons button:active{background:#dedbd0;box-shadow:inset 1px 1px 2px #888}
+.wm-buttons button[hidden],.wm-toggle[aria-label=Play] path:last-child,.wm-toggle[aria-label=Pause] path:first-child{display:none}
+.wm-buttons .wm-toggle{width:46px;height:32px;background:linear-gradient(#eef6ff,#c9ddf9 52%,#9ec0ee)}
+.wm-buttons svg{fill:currentColor;stroke:none;width:15px;height:15px}
+.wm-note{
+  margin:8px 0 0;padding:3px 6px;min-height:20px;font:11px/1.25 Tahoma,Arial,sans-serif;color:#333;
+  background:#ece9d8;box-shadow:inset 1px 1px #808080,inset -1px -1px #fff;
+}
+
+@media(max-width:680px){
+  .wm-album{grid-template-columns:1fr;gap:10px;padding:10px}
+  .wm-stage{max-width:min(100%,280px,36svh);margin:0 auto}
+  .wm-close{width:34px;height:32px}
+  .wm-buttons button{width:44px;height:38px}
+  .wm-buttons .wm-toggle{width:54px;height:40px}
+  .wm-tracks{max-height:140px}
+}

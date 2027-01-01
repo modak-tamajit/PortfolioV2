@@ -1,0 +1,32 @@
+<dialog id="music" aria-labelledby="record-title">
+  <header class="listen-bar"><strong id="record-title">{{music.title}}</strong><button type="button" class="wm-close" aria-label="Close Walkman" autofocus></button></header>
+  <div class="wm-album">
+    <div class="wm-cover">
+      <div class="wm-deck" data-stage="ready">
+        <div class="wm-stage">
+          <img class="wm-fallback" src="assets/walkman.webp" width="580" height="540" alt="Silver Sony CD Walkman D-FJ210" decoding="async">
+          <canvas id="wm-canvas" aria-label="Interactive 3D Sony CD Walkman. Click the play, previous or next buttons on the lid." hidden></canvas>
+        </div>
+        <div class="wm-lid" aria-hidden="true">
+          <span>SONY · D-FJ210</span>
+          <b>01 &nbsp; 0:00</b>
+        </div>
+      </div>
+      <p class="wm-caption">{{music.caption}}</p>
+    </div>
+    <section class="wm-list" aria-label="Tracks">
+      <h3>Playlist <small></small></h3>
+      <div class="wm-tracks"><!-- tracks --></div>
+      <div class="wm-deck-controls">
+        <div class="wm-current"></div>
+        <div class="wm-timeline"><time>0:00</time><input type="range" min="0" max="0" step=".1" value="0" aria-label="Seek within song" disabled><time>0:00</time></div>
+        <div class="wm-buttons">
+          <button type="button" class="wm-prev" aria-label="Previous track"><svg viewBox="0 0 24 24"><path d="M5 4v16M19 5 9 12l10 7z"/></svg></button>
+          <button type="button" class="wm-toggle" aria-label="Play"><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/><path d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button>
+          <button type="button" class="wm-next" aria-label="Next track"><svg viewBox="0 0 24 24"><path d="M19 4v16M5 5l10 7-10 7z"/></svg></button>
+        </div>
+      </div>
+      <p role="status" class="wm-note"></p>
+    </section>
+  </div>
+</dialog>

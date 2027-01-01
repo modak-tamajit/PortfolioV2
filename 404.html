@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#06090d">
+  <meta name="robots" content="noindex">
+  <title>Page not found — Tamajit Modak</title>
+  <link rel="icon" href="/assets/monogram.svg" type="image/svg+xml">
+  <style>
+    @font-face{font-family:DM;src:url(/assets/dm-sans-latin-wght-normal.woff2);font-weight:100 1000;font-display:swap}
+    @font-face{font-family:News;src:url(/assets/newsreader-latin-wght-italic.woff2);font-style:italic;font-weight:200 800;font-display:swap}
+    :root{color-scheme:dark;--peach:#ffa263}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100svh;background:radial-gradient(ellipse at 78% 47%,#19263a,transparent 52%),#06090d;color:#fff9ee;font:1rem/1.5 DM,Arial,sans-serif;display:flex;flex-direction:column}
+    header,main{width:min(88%,90rem);margin-inline:auto}
+    header{padding-block:clamp(1rem,4vh,3rem);border-bottom:1px solid #fff3}
+    a{color:inherit;text-decoration:none;display:inline-flex;align-items:center;gap:.75em;min-height:48px;font-weight:500}
+    a:hover{color:var(--peach)}
+    a:focus-visible{outline:3px solid var(--peach);outline-offset:5px}
+    main{flex:1;display:grid;align-items:center;grid-template-columns:1.1fr 1fr;gap:3vw;padding-block:clamp(3rem,8vh,8rem)}
+    small{font:normal .8rem/1.5 monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--peach)}
+    h1{font-size:clamp(4rem,8.6vw,9rem);line-height:1.05;letter-spacing:-.075em;font-weight:400;margin:.25em 0}
+    em{font-family:News,Georgia,serif;color:var(--peach)}
+    p{max-width:35ch;font-size:clamp(1rem,1.5vw,1.25rem);color:#cdd2db}
+    nav{display:flex;flex-wrap:wrap;align-items:center;gap:1em 1.65em;margin-top:2rem}
+    nav a:first-child{padding:.7em 1.4em;background:var(--peach);color:#10151c;border-radius:4em}
+    nav a:first-child:hover{background:#fff9ee}
+    .monitor{width:100%;max-width:38rem;justify-self:center}
+    @media(max-width:48rem){
+      main{grid-template-columns:1fr;gap:2rem}
+      .monitor{max-width:22rem}
+      h1{font-size:clamp(3.2rem,14.5vw,6rem)}
+      nav{gap:.65em 1.1em}
+    }
+  </style>
+</head>
+<body>
+  <header><a href="/#home" aria-label="Tamajit Modak, home"><img src="/assets/monogram.svg" width="48" height="48" alt=""> Tamajit Modak</a></header>
+  <main>
+    <div>
+      <small>404 / Page not found</small>
+      <h1>Lost <em>signal.</em></h1>
+      <p>That page isn’t here. You can still explore my projects or get in touch.</p>
+      <nav aria-label="Find your way">
+        <a href="/#work">Explore work <span aria-hidden="true">→</span></a>
+        <a href="/#contact">Contact <span aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+    <svg class="monitor" viewBox="0 0 520 434" aria-hidden="true">
+      <defs>
+        <radialGradient id="glass"><stop stop-color="#2c4969"/><stop offset="1" stop-color="#080f1c"/></radialGradient>
+        <pattern id="lines" width="1" height="4" patternUnits="userSpaceOnUse">
+          <path d="M0 1h1" stroke="#08101e" opacity=".5"/>
+        </pattern>
+      </defs>
+      <g fill="none" stroke-linecap="round">
+        <path d="M301 280v67c0 110 157 8 175 51 6 15-26 22-39 11-23-19-8-51 63-51" stroke="#778caa" stroke-width="2"/>
+        <circle cx="500" cy="358" r="5" fill="#ffa263"/>
+        <g stroke="#8190a9" stroke-width="2" fill="#131e2d">
+          <path d="M174 319h166l-11 41 41 11v13H143v-13l42-11Z"/>
+          <path d="M143 371q114-15 227 0"/>
+          <path d="M64 27q193-19 386 0 17 1 18 20v258q0 12-14 16-197 34-394 0-14-4-14-16V47q0-19 18-20Z"/>
+          <path d="M90 54q167-13 334 0 14 1 15 15 9 99 0 195-1 13-15 15-167 13-334 0-14-2-15-15-9-96 0-195 1-14 15-15Z" fill="url(#glass)"/>
+          <circle cx="405" cy="304" r="11"/>
+          <path d="M225 308h10m14 0h10m14 0h10" stroke-width="5"/>
+        </g>
+        <circle cx="379" cy="304" r="3.5" fill="#ffa263"/>
+        <path d="M159 114l-39 69h68m-14-27v58M282 136q0-22-24-22h-5q-24 0-24 22v56q0 22 24 22h5q24 0 24-22ZM363 114l-39 69h68m-14-27v58" stroke="#ffb478" stroke-width="12" stroke-linejoin="round"/>
+        <path fill="url(#lines)" d="M90 54q167-13 334 0 14 1 15 15 9 99 0 195-1 13-15 15-167 13-334 0-14-2-15-15-9-96 0-195 1-14 15-15Z"/>
+      </g>
+    </svg>
+  </main>
+</body>
+</html>

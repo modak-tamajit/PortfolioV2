@@ -1,0 +1,180 @@
+<section id="community" aria-labelledby="dr-title">
+  <header class="dr-head">
+    <div>
+      <p class="eyebrow"><span class="spark"></span>Community &amp; DevRel</p>
+      <h2 id="dr-title">Pass the <em>keyboard.</em></h2>
+    </div>
+    <p>I helped run a Git and GitHub workshop for <strong>around 100 students</strong> at Parul University. Here’s a question we can try together. When will I see your edit on GitHub?</p>
+  </header>
+
+  <div class="dr-workshop">
+    <div class="dr-prompt" hidden>
+      <div class="dr-tools">
+        <p class="dr-label"><span>First push · </span>Simulation</p>
+        <ol class="dr-progress" aria-label="First push steps">
+          <li>Save</li><li>Commit</li><li>Push</li>
+        </ol>
+        <button type="button" class="reset-git" disabled>
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5v6h6M4 11a8 8 0 1 1 2 7"/></svg>
+          Reset
+        </button>
+      </div>
+      <div class="dr-pair">
+        <section class="dr-local" aria-labelledby="dr-driver">
+          <header>
+            <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="13" rx="1.4"/><path d="M2 20h20M8 9l2 2-2 2m5 0h3"/></svg>
+            <h3 id="dr-driver">Your laptop</h3>
+            <span class="dr-branch"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3v12m0 .5c0-5 12-1 12-7"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/></svg>main</span>
+          </header>
+          <div class="dr-file">
+            <div class="dr-filename">README.md <span id="dr-left-state"></span></div>
+            <div class="dr-markdown" dir="ltr">
+              <div><b># Guestbook</b></div>
+              <div>Leave a line for the next person.</div>
+              <div class="dr-space" aria-hidden="true"></div>
+              <div class="dr-entry" id="dr-original" hidden><span></span></div>
+              <div class="dr-entry dr-current">
+                <input id="dr-message" type="text" aria-label="Your guestbook line" maxlength="48" autocomplete="off" value="Hello, {{profile.firstName}}!" enterkeyhint="done">
+                <span id="dr-saved" hidden></span>
+              </div>
+            </div>
+          </div>
+          <div class="dr-log"><code id="dr-command"></code></div>
+        </section>
+
+        <section class="dr-remote" aria-labelledby="dr-reader">
+          <header>
+            <svg aria-hidden="true"><use href="#github"/></svg>
+            <h3 id="dr-reader">My view on GitHub</h3>
+            <span class="dr-branch"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3v12m0 .5c0-5 12-1 12-7"/><circle cx="18" cy="6" r="2.5"/><circle cx="6" cy="18" r="2.5"/></svg>main</span>
+          </header>
+          <div class="dr-file">
+            <div class="dr-filename">README.md <span id="dr-right-state"></span></div>
+            <h4>Guestbook</h4>
+            <p>Leave a line for the next person.</p>
+            <ul dir="auto" hidden>
+              <li id="dr-signature"></li>
+              <li id="dr-reply" hidden></li>
+            </ul>
+          </div>
+          <div class="dr-log">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h5m10 0h5"/><circle cx="12" cy="12" r="5"/></svg>
+            <span>Last commit</span> <strong id="dr-commit"></strong>
+          </div>
+        </section>
+      </div>
+
+      <div class="dr-controls">
+        <div class="dr-live" aria-live="polite" aria-atomic="true">
+          <h3 id="dr-question"></h3>
+          <p id="dr-explain"></p>
+        </div>
+        <div class="dr-actions">
+          <button type="button" class="dr-back">Back</button>
+          <button type="button" data-vote="yes" hidden>Yes, visible</button>
+          <button type="button" data-vote="no" hidden>Not yet</button>
+          <button type="button" class="dr-advance"><span></span><svg aria-hidden="true"><use href="#rtn"/></svg></button>
+        </div>
+      </div>
+    </div>
+    <div class="dr-static">
+      <h3>First push · A paired exercise</h3>
+      <p>Write a line in README.md. Saving changes the file on your laptop. A commit records a snapshot there. Once you push successfully, I can refresh our branch on GitHub and read your line. I still need to pull the change to update my local copy.</p>
+    </div>
+  </div>
+
+  <details class="dr-guide">
+    <summary><svg aria-hidden="true"><use href="#book"/></svg>Facilitator’s guide <span>First push</span></summary>
+    <div>
+      <ol>
+        <li><strong>Pair up.</strong> One person edits README.md. Their partner checks the same branch on GitHub. In this simulation, everything stays on the page and no account is needed.</li>
+        <li><strong>Save a line.</strong> Write a greeting in the guestbook, then save the file. Ask your partner what has changed. The new line is on your laptop.</li>
+        <li><strong>Commit locally.</strong> Stage README.md with <code>git add README.md</code> and run <code>git commit -m "Sign guestbook"</code>. You have a snapshot you can return to. The shared branch is unchanged.</li>
+        <li><strong>Push the commit.</strong> After <code>git push origin main</code> succeeds, refresh the shared branch on GitHub. Ask your partner how to update a local copy. On a clean, tracking branch they can use <code>git pull --ff-only</code>.</li>
+        <li><strong>Pass the keyboard.</strong> Swap roles. This time, predict when the reply will appear. Talk through the difference between saving a file, recording a commit and sharing it.</li>
+      </ol>
+      <button type="button" class="text-link" hidden>Download guide (.txt) <svg aria-hidden="true" class="down"><use href="#arr"/></svg></button>
+    </div>
+  </details>
+
+  <div class="dr-field">
+    <div class="dr-field-head">
+      <div>
+        <p class="eyebrow"><span class="spark"></span>Community notes</p>
+        <h3>Who I learn <em>with.</em></h3>
+      </div>
+      <div class="dr-map" role="group" aria-label="Explore five contributions" hidden>
+        <svg class="dr-branches" aria-hidden="true" viewBox="0 0 500 300">
+          <defs>
+            <pattern id="dr-dots" width="5" height="5" patternUnits="userSpaceOnUse">
+              <circle cx="2" cy="2" r=".8" fill="#28211c" stroke="none"/>
+            </pattern>
+          </defs>
+          <g stroke-width="1.6" fill="none">
+            <path d="M250 150C196 112 178 44 106 44"/>
+            <path d="M250 150C298 112 318 40 385 40"/>
+            <path d="M250 150C318 148 360 162 436 162"/>
+            <path d="M250 150C258 198 318 198 340 247"/>
+            <path d="M250 150C178 168 142 201 65 201"/>
+          </g>
+          <g class="dr-key" transform="translate(250 150) rotate(-8)">
+            <g class="dr-key-base">
+              <rect x="-44" y="-44" width="88" height="88" rx="13" fill="url(#dr-dots)"/>
+              <rect x="-47" y="-50" width="88" height="88" rx="13" fill="#e7cdb0"/>
+            </g>
+            <g class="dr-key-cap">
+              <rect x="-42" y="-53" width="78" height="74" rx="10" fill="#fffcf4"/>
+              <path d="M-40 19l-5 13M34 19l5 13" stroke="#b99c80" stroke-width="1.2" fill="none"/>
+              <use href="#tm" x="-28" y="-33" width="50" height="36" color="#a93b12"/>
+            </g>
+          </g>
+        </svg>
+        <button type="button" class="dr-keycap" aria-label="Cycle community notes or press keys 1 to 5" title="Click keycap or press 1–5"></button>
+        <button type="button" aria-controls="dr-github" aria-label="GitHub Campus Expert" style="--x:21.2%;--y:14.67%"><b>01</b>GitHub</button>
+        <button type="button" aria-controls="dr-osci" aria-label="Open Source Connect India" style="--x:77%;--y:13.33%"><b>02</b>OSCI</button>
+        <button type="button" aria-controls="dr-meet" aria-label="PU DAO Meetups" style="--x:87.2%;--y:54%"><b>03</b>PU DAO</button>
+        <button type="button" aria-controls="dr-swift" aria-label="Learning Swift Together" style="--x:68%;--y:82.33%"><b>04</b>Swift</button>
+        <button type="button" aria-controls="dr-windows" aria-label="Windows Setup Guide" style="--x:13%;--y:67%"><b>05</b>Setup</button>
+      </div>
+    </div>
+    <div class="dr-list">
+      <h4 id="dr-github-title"><small>01</small>GitHub Campus Expert</h4>
+      <div id="dr-github" role="region" aria-labelledby="dr-github-title">
+        <p>Open source can feel intimidating when you’re just starting out. I want to make that first step a little easier.</p>
+        <p>As a GitHub Campus Expert, I’m learning to build communities where students can explore, experiment, ask questions and find their place in open source. For me, that means making technology more accessible and bringing people together to build things.</p>
+        <a href="https://luma.com/user/usr-s1Fz5mbLKRUnqz4" target="_blank" rel="noopener">My community profile</a>
+      </div>
+      <h4 id="dr-osci-title"><small>02</small>Open Source Connect India</h4>
+      <div id="dr-osci" role="region" aria-labelledby="dr-osci-title">
+        <p>Being a Campus Lead at Open Source Connect India gives me another way to stay connected with the open-source community.</p>
+        <p>I think a lot of students have the potential to contribute. Sometimes all they need is a chance to see how a project works and a place to start. I want to help make that connection, share what I learn and encourage more people to explore open source.</p>
+        <a href="https://www.linkedin.com/company/open-source-connect" target="_blank" rel="noopener">Programme page</a>
+      </div>
+      <h4 id="dr-meet-title"><small>03</small>PU DAO Meetups</h4>
+      <div id="dr-meet" role="region" aria-labelledby="dr-meet-title">
+        <p>Some of the most interesting conversations happen when people from different technical backgrounds come together.</p>
+        <p>Through PU DAO meetups, I’ve explored GitHub, Web3 and emerging technologies, met people with different perspectives and discovered ideas beyond my usual development interests. There’s always something new to learn, and occasionally something unexpected to question.</p>
+        <a href="https://luma.com/yhce22vm" target="_blank" rel="noopener">Meetup listing</a>
+      </div>
+      <h4 id="dr-swift-title"><small>04</small>Learning Swift Together</h4>
+      <div id="dr-swift" role="region" aria-labelledby="dr-swift-title">
+        <p>My journey with Swift has been a mix of building, experimenting and learning alongside people who share the same curiosity.</p>
+        <p>As part of Parul University’s Swift Coding Club, I worked with peers on PathPilot and explored what we could build with Swift.</p>
+        <p>I also helped run a Git and GitHub workshop for <strong>around 100 students</strong>. We covered the fundamentals of Git, GitHub workflows and Bash, helping students get more comfortable with the tools developers use every day.</p>
+        <a href="https://github.com/modak-tamajit/PathPilot" target="_blank" rel="noopener">PathPilot repository</a>
+        <a href="https://www.paruluniversity.ac.in/blog/apple-swift-associate-certification-parul-university/" target="_blank" rel="noopener">University announcement</a>
+      </div>
+      <h4 id="dr-windows-title"><small>05</small>Windows Setup Guide</h4>
+      <div id="dr-windows" role="region" aria-labelledby="dr-windows-title">
+        <p>Not every technical problem needs a complicated solution. Sometimes a good guide can save someone hours of frustration.</p>
+        <p>I tested the Campus Expert Tracker setup on Windows and proposed a step-by-step PowerShell guide. I wanted students to get their development environment ready without having to figure out every little thing from scratch, including what to do when Windows can’t find a command.</p>
+        <a href="https://github.com/HamidKhan1001/campus-expert-tracker/issues/3#issuecomment-7534732177" target="_blank" rel="noopener">My setup test</a>
+        <a href="https://github.com/HamidKhan1001/campus-expert-tracker/pull/10" target="_blank" rel="noopener">Guide proposal</a>
+      </div>
+    </div>
+  </div>
+  <div class="dr-invite">
+    <a class="text-link" href="mailto:modaktamajit999@gmail.com?subject=Developer%20communities">Invite me to a workshop <svg aria-hidden="true"><use href="#diag"/></svg></a>
+    <span>modaktamajit999@gmail.com</span>
+  </div>
+</section>

@@ -1,0 +1,40 @@
+<section class="desk-window" aria-labelledby="program-title" role="region" hidden>
+  <div class="xp-bar desk-caption">
+    <strong id="program-title"></strong>
+    <button type="button" class="desk-min" data-xp="minimize" aria-label="Minimize program" title="Minimize">_</button>
+    <button type="button" class="desk-full" aria-label="Maximize program" title="Maximize">□</button>
+    <button type="button" class="desk-quit" data-xp="quit" aria-label="Close program" title="Close"></button>
+  </div>
+  <div class="desk-body"></div>
+</section>
+<template id="xp-explorer">
+  <div class="explorer">
+    <div class="ex-toolbar">
+      <button class="ex-back" title="Back to My Documents" aria-label="Back to My Documents"><i></i>Back</button>
+      <button class="ex-forward" title="Forward to My Projects" aria-label="Forward to My Projects"><i></i></button>
+      <button class="ex-list" aria-pressed="false" title="Toggle list view">List</button>
+    </div>
+    <div class="ex-address"><span>Address</span><div><i></i><output>My Documents</output></div></div>
+    <div class="ex-page">
+      <nav aria-label="Other Places">
+        <strong>Other Places</strong>
+        <div>
+          <button class="ex-home">My Documents</button>
+          <button data-xp="computer">My Computer</button>
+          <button data-xp="music">My Music</button>
+          <a href="#work">Selected work</a>
+        </div>
+      </nav>
+      <div class="ex-files">
+        <div class="ex-documents">
+          <button class="ex-projects"><span>My Projects<small>Case studies</small></span></button>
+          <button data-xp="music"><span>My Music<small>CD Walkman</small></span></button>
+          <button data-xp="resume"><span>Resume.txt<small>Text Document</small></span></button>
+          <a href="#about"><span>About.txt<small>My story</small></span></a>
+        </div>
+        <div class="ex-studies" hidden></div>
+      </div>
+    </div>
+    <div class="ex-status"></div>
+  </div>
+</template>
